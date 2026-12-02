@@ -62,10 +62,10 @@ const DashboardTab = () => {
   };
 
   const statCards = [
-    { label: "Total Users", value: stats.users, icon: Users, color: "text-blue-500" },
+    { label: "Total Users", value: stats.users, icon: Users, color: "text-accent" },
     { label: "Approved Providers", value: stats.providers, icon: UserCheck, color: "text-green-500" },
-    { label: "Pending Approval", value: stats.pendingProviders, icon: AlertTriangle, color: "text-yellow-500" },
-    { label: "Total Bookings", value: stats.bookings, icon: CalendarDays, color: "text-purple-500" },
+    { label: "Pending Approval", value: stats.pendingProviders, icon: AlertTriangle, color: "text-warning" },
+    { label: "Total Bookings", value: stats.bookings, icon: CalendarDays, color: "text-primary" },
     { label: "Revenue (PKR)", value: `₨${stats.revenue.toLocaleString()}`, icon: DollarSign, color: "text-emerald-500" },
   ];
 
@@ -238,7 +238,7 @@ const ProvidersTab = () => {
                     <TableCell>₨{p.hourly_rate}/hr</TableCell>
                     <TableCell>
                       {!p.is_approved ? (
-                        <Badge variant="secondary" className="bg-yellow-100 text-yellow-800">Pending</Badge>
+                        <Badge variant="secondary" className="border border-warning/40 bg-warning/15 text-foreground">Pending</Badge>
                       ) : p.is_active ? (
                         <Badge variant="secondary" className="bg-green-100 text-green-800">Active</Badge>
                       ) : (
@@ -438,7 +438,7 @@ const ContentTab = () => {
                 <div className="flex-1">
                   <p className="font-medium">{t.name} <span className="text-muted-foreground text-sm">— {t.role}</span></p>
                   <p className="text-sm text-muted-foreground mt-1">"{t.quote}"</p>
-                  <div className="flex gap-1 mt-1">{Array.from({ length: t.rating }).map((_, i) => <Star key={i} className="h-3 w-3 fill-yellow-400 text-yellow-400" />)}</div>
+                  <div className="flex gap-1 mt-1">{Array.from({ length: t.rating }).map((_, i) => <Star key={i} className="h-3 w-3 fill-primary text-primary" />)}</div>
                 </div>
                 <div className="flex gap-1">
                   <Button size="sm" variant="ghost" aria-label="Edit testimonial" onClick={() => setEditItem(t)}><Edit className="h-4 w-4" /></Button>
@@ -479,7 +479,7 @@ const ContentTab = () => {
             ) : feedback.map((f) => (
               <div key={f.id} className="flex items-start justify-between p-3 border rounded-lg">
                 <div className="flex-1">
-                  <div className="flex gap-1">{Array.from({ length: f.rating }).map((_, i) => <Star key={i} className="h-3 w-3 fill-yellow-400 text-yellow-400" />)}</div>
+                  <div className="flex gap-1">{Array.from({ length: f.rating }).map((_, i) => <Star key={i} className="h-3 w-3 fill-primary text-primary" />)}</div>
                   <p className="text-sm mt-1">{f.comment || 'No comment'}</p>
                   <p className="text-xs text-muted-foreground mt-1">Page: {f.page} • {format(new Date(f.created_at), 'MMM d, yyyy')}</p>
                 </div>

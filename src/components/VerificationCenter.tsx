@@ -112,7 +112,7 @@ export const VerificationCenter = ({ providerId, verificationStatus }: Props) =>
     switch (verificationStatus) {
       case "verified":
         return (
-          <Badge className="bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30 gap-1">
+          <Badge className="bg-primary/15 text-foreground border-primary/40 gap-1">
             <ShieldCheck className="h-3.5 w-3.5" /> Verified
           </Badge>
         );

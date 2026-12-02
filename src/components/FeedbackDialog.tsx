@@ -100,7 +100,7 @@ export const FeedbackDialog = ({ open, onOpenChange, type, providerName, provide
                 <Star
                   className={`h-8 w-8 ${
                     i < (hoverRating || rating)
-                      ? "text-yellow-500 fill-yellow-500"
+                      ? "text-primary fill-primary"
                       : "text-muted-foreground/30"
                   }`}
                 />

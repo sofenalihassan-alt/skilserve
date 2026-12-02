@@ -172,13 +172,13 @@ const ProviderDetail = () => {
                 </div>
                 <div className="flex items-center gap-2">
                   {Array.from({ length: 5 }).map((_, i) => (
-                    <Star key={i} className={`h-4 w-4 ${i < Math.round(avgRating) ? "fill-yellow-500 text-yellow-500" : "text-muted-foreground/30"}`} />
+                    <Star key={i} className={`h-4 w-4 ${i < Math.round(avgRating) ? "fill-primary text-primary" : "text-muted-foreground/30"}`} />
                   ))}
                   <span className="text-sm text-muted-foreground">{avgRating > 0 ? avgRating.toFixed(1) : t("new_provider")} ({reviews.length})</span>
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {provider.verification_status === "verified" && (
-                    <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold bg-amber-500/15 text-amber-600 ring-1 ring-amber-500/30">
+                    <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold bg-primary/15 text-foreground ring-1 ring-primary/40">
                       <ShieldCheck className="h-3 w-3" /> {t("verified")}
                     </span>
                   )}
@@ -265,7 +265,7 @@ const ProviderDetail = () => {
                     <span className="font-semibold text-sm">{reviewerNames[r.user_id] || "User"}</span>
                     <div className="flex">
                       {Array.from({ length: 5 }).map((_, i) => (
-                        <Star key={i} className={`h-3 w-3 ${i < r.rating ? "fill-yellow-500 text-yellow-500" : "text-muted-foreground/30"}`} />
+                        <Star key={i} className={`h-3 w-3 ${i < r.rating ? "fill-primary text-primary" : "text-muted-foreground/30"}`} />
                       ))}
                     </div>
                   </div>

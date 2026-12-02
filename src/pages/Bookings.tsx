@@ -65,9 +65,9 @@ interface Booking {
 }
 
 const statusConfig: Record<BookingStatus, { label: string; color: string; icon: React.ReactNode }> = {
-  pending: { label: 'Pending', color: 'bg-yellow-500/20 text-yellow-600 dark:text-yellow-400 border-yellow-500/30', icon: <AlertCircle className="h-4 w-4" strokeWidth={1.5} /> },
+  pending: { label: 'Pending', color: 'bg-warning/15 text-foreground border-warning/40', icon: <AlertCircle className="h-4 w-4" strokeWidth={1.5} /> },
   confirmed: { label: 'Confirmed', color: 'bg-primary/20 text-primary border-primary/30', icon: <CheckCircle className="h-4 w-4" strokeWidth={1.5} /> },
-  in_progress: { label: 'In Progress', color: 'bg-blue-500/20 text-blue-600 dark:text-blue-400 border-blue-500/30', icon: <PlayCircle className="h-4 w-4" strokeWidth={1.5} /> },
+  in_progress: { label: 'In Progress', color: 'bg-accent/15 text-foreground border-accent/40', icon: <PlayCircle className="h-4 w-4" strokeWidth={1.5} /> },
   completed: { label: 'Completed', color: 'bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 border-emerald-500/30', icon: <CheckCircle className="h-4 w-4" strokeWidth={1.5} /> },
   cancelled: { label: 'Cancelled', color: 'bg-destructive/20 text-destructive border-destructive/30', icon: <XCircle className="h-4 w-4" strokeWidth={1.5} /> },
 };
@@ -448,9 +448,9 @@ const Bookings = () => {
                 {/* Stats Cards */}
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                   {[
-                    { label: 'Pending', count: providerStats.pending, color: 'text-yellow-600 dark:text-yellow-400', bg: 'bg-yellow-500/10' },
+                    { label: 'Pending', count: providerStats.pending, color: 'text-foreground', bg: 'bg-warning/10' },
                     { label: 'Confirmed', count: providerStats.confirmed, color: 'text-primary', bg: 'bg-primary/10' },
-                    { label: 'In Progress', count: providerStats.in_progress, color: 'text-blue-600 dark:text-blue-400', bg: 'bg-blue-500/10' },
+                    { label: 'In Progress', count: providerStats.in_progress, color: 'text-foreground', bg: 'bg-accent/10' },
                     { label: 'Completed', count: providerStats.completed, color: 'text-emerald-600 dark:text-emerald-400', bg: 'bg-emerald-500/10' },
                   ].map((stat) => (
                     <Card key={stat.label} className="border-border/50">

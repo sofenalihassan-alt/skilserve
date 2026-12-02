@@ -26,7 +26,7 @@ export const ClientRatingBadge = ({ clientId }: { clientId: string }) => {
 
   return (
     <span className="inline-flex items-center gap-1 text-xs text-muted-foreground">
-      <Star className="h-3 w-3 fill-yellow-400 text-yellow-400" strokeWidth={1.5} />
+      <Star className="h-3 w-3 fill-primary text-primary" strokeWidth={1.5} />
       {stats.avg.toFixed(1)} · {stats.count} rating{stats.count > 1 ? 's' : ''}
     </span>
   );

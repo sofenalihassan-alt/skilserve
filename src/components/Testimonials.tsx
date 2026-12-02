@@ -167,7 +167,7 @@ export const Testimonials = () => {
                             key={s}
                             className={`h-4 w-4 ${
                               s < item.rating
-                                ? "fill-yellow-500 text-yellow-500"
+                                ? "fill-primary text-primary"
                                 : "text-muted-foreground/30"
                             }`}
                           />

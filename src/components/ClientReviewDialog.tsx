@@ -116,7 +116,7 @@ export const ClientReviewDialog = ({
                   <Star
                     className={`h-7 w-7 ${
                       (hovered || rating) >= value
-                        ? 'fill-yellow-400 text-yellow-400'
+                        ? 'fill-primary text-primary'
                         : 'text-muted-foreground'
                     }`}
                     strokeWidth={1.5}
