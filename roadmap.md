@@ -6,4 +6,6 @@
 - [x] Add spring touch feedback to provider cards/buttons and favorite-heart bursts.
 - [x] Verify signed-in screen links, favorites prompt on phone/desktop, and failed-save rollback; current build is clean.
 - [ ] Verify successful favorite persistence and heart bursts: blocked by existing favorites endpoint returning 404; restoring backend storage is outside this UI-only request.
-- [x] Finish the splash-screen review: slower brand reveal, saved Urdu name, right-to-left Urdu presentation, theme contrast, first/repeat visit, reduced motion, and narrow-phone checks.
+- [x] Finish the splash-screen review: slower brand reveal, saved Urdu name, right-to-left Urdu presentation, theme contrast, first/repeat visit, reduced motion, and narrow-phone checks.- [ ] Configure Mapbox-backed location discovery with user GPS or typed location, accurate distance filtering, and provider GPS/manual location entry.
+- [ ] Add persistent provider location coordinates and privacy-aware map display; connect the Mapbox public token before live map verification.
+- [ ] Verify location permission, manual lookup, nearby filtering, provider location save, map interactions, and mobile layouts.
