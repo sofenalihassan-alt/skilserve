@@ -129,7 +129,7 @@ const Contact = () => {
           {/* Contact Form */}
           <Card>
             <CardHeader>
-              <CardTitle className="flex items-center gap-2"><Send className="h-5 w-5" /> Send a Message</CardTitle>
+              <CardTitle className="flex items-center gap-2"><Send className="h-5 w-5" /> {t('contact_send')}</CardTitle>
             </CardHeader>
             <CardContent>
               <form onSubmit={handleSubmit} noValidate className="space-y-4">
