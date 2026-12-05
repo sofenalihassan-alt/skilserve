@@ -18,6 +18,7 @@ import {
 } from 'recharts';
 import { format, subMonths, startOfMonth } from 'date-fns';
 import { TrendingUp, CalendarCheck, Wallet, Star } from 'lucide-react';
+import { useLanguage } from "@/contexts/LanguageContext";
 
 type BookingRow = {
   id: string;
@@ -36,6 +37,7 @@ const STATUS_COLORS: Record<string, string> = {
 };
 
 export const AdminAnalyticsTab = () => {
+  const { t } = useLanguage();
   const [bookings, setBookings] = useState<BookingRow[]>([]);
   const [categoryCounts, setCategoryCounts] = useState<{ name: string; providers: number }[]>([]);
   const [avgRating, setAvgRating] = useState<number | null>(null);
@@ -110,7 +112,7 @@ export const AdminAnalyticsTab = () => {
   }, [bookings]);
 
   if (loading) {
-    return <div className="py-16 text-center text-muted-foreground animate-pulse">Loading analytics…</div>;
+    return <div className="py-16 text-center text-muted-foreground animate-pulse">{t('analytics_loading')}</div>;
   }
 
   const stats = [
@@ -142,8 +144,8 @@ export const AdminAnalyticsTab = () => {
 
       <Card>
         <CardHeader>
-          <CardTitle>Bookings & revenue trend</CardTitle>
-          <CardDescription>Last 6 months</CardDescription>
+          <CardTitle>{t('analytics_trend')}</CardTitle>
+          <CardDescription>{t('analytics_six_months')}</CardDescription>
         </CardHeader>
         <CardContent className="h-[300px]">
           <ResponsiveContainer width="100%" height="100%">
@@ -180,12 +182,12 @@ export const AdminAnalyticsTab = () => {
       <div className="grid gap-6 lg:grid-cols-2">
         <Card>
           <CardHeader>
-            <CardTitle>Booking status mix</CardTitle>
-            <CardDescription>Share of bookings by status</CardDescription>
+            <CardTitle>{t('analytics_status_mix')}</CardTitle>
+            <CardDescription>{t('analytics_share')}</CardDescription>
           </CardHeader>
           <CardContent className="h-[300px]">
             {statusData.length === 0 ? (
-              <p className="text-sm text-muted-foreground">No bookings yet.</p>
+              <p className="text-sm text-muted-foreground">{t('analytics_no_bookings')}</p>
             ) : (
               <ResponsiveContainer width="100%" height="100%">
                 <PieChart>
@@ -211,12 +213,12 @@ export const AdminAnalyticsTab = () => {
 
         <Card>
           <CardHeader>
-            <CardTitle>Top categories</CardTitle>
-            <CardDescription>Registered providers per service</CardDescription>
+            <CardTitle>{t('analytics_categories')}</CardTitle>
+            <CardDescription>{t('analytics_providers')}</CardDescription>
           </CardHeader>
           <CardContent className="h-[300px]">
             {categoryCounts.length === 0 ? (
-              <p className="text-sm text-muted-foreground">No providers yet.</p>
+              <p className="text-sm text-muted-foreground">{t('analytics_no_providers')}</p>
             ) : (
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={categoryCounts} layout="vertical" margin={{ left: 24 }}>
