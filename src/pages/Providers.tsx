@@ -35,6 +35,7 @@ import { ProviderCardSkeleton, MapSkeleton } from "@/components/ProviderCardSkel
 import { useIsMobile } from "@/hooks/use-mobile";
 import { SavedSearches, type SearchFilters } from "@/components/SavedSearches";
 import Seo from "@/components/Seo";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 interface ProviderWithAvatar {
   id: string | null;
@@ -60,6 +61,7 @@ interface ReviewStats {
 }
 
 const Providers = () => {
+  const { t } = useLanguage();
   const [searchParams] = useSearchParams();
   const [providers, setProviders] = useState<ProviderWithAvatar[]>([]);
   const [filteredProviders, setFilteredProviders] = useState<ProviderWithAvatar[]>([]);
@@ -240,7 +242,7 @@ const Providers = () => {
         <Slider value={priceRange} onValueChange={setPriceRange} max={2000} step={50} aria-label="Price range" />
       </section>
       <section className="space-y-3">
-        <h3 className="text-sm font-semibold">Minimum rating</h3>
+        <h3 className="text-sm font-semibold"{t('providers_min_rating')}/h3>
         <div className="flex flex-wrap gap-2">
           {[0, 3, 4, 4.5].map((r) => (
             <button key={r} type="button" onClick={() => setMinRating(r)} className={chip(minRating === r)} aria-pressed={minRating === r}>
@@ -250,7 +252,7 @@ const Providers = () => {
         </div>
       </section>
       <section className="space-y-3">
-        <h3 className="text-sm font-semibold">Experience</h3>
+        <h3 className="text-sm font-semibold"{t('providers_experience')}/h3>
         <div className="flex flex-wrap gap-2">
           {[0, 1, 3, 5, 10].map((y) => (
             <button key={y} type="button" onClick={() => setMinExperience(y)} className={chip(minExperience === y)} aria-pressed={minExperience === y}>
@@ -261,11 +263,11 @@ const Providers = () => {
       </section>
       <section className="divide-y divide-border rounded-xl border border-border">
         <label htmlFor="verified-only" className="flex min-h-12 items-center justify-between px-4">
-          <span className="text-sm font-medium">Verified providers only</span>
+          <span className="text-sm font-medium"{t('providers_verified')}/span>
           <Switch id="verified-only" checked={verifiedOnly} onCheckedChange={setVerifiedOnly} />
         </label>
         <label htmlFor="available-247" className="flex min-h-12 items-center justify-between px-4">
-          <span className="text-sm font-medium">Available 24/7</span>
+          <span className="text-sm font-medium"{t('providers_247')}/span>
           <Switch id="available-247" checked={available247} onCheckedChange={setAvailable247} />
         </label>
       </section>
@@ -295,7 +297,7 @@ const Providers = () => {
         <div className="container mx-auto px-4 py-6 md:py-8">
         <div>
         <div className="mb-4">
-          <h1 className="font-heading text-2xl font-bold sm:text-3xl">Find a provider</h1>
+          <h1 className="font-heading text-2xl font-bold sm:text-3xl"{t('providers_heading')}/h1>
           <p className="mt-1 text-sm text-muted-foreground">
             {loading ? "Loading…" : `${filteredProviders.length} providers available`}
             {category !== "all" && ` in ${category}`}
@@ -306,7 +308,7 @@ const Providers = () => {
           <div className="relative">
             <Search className="absolute start-3 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground" />
             <Input
-              placeholder="Search plumber, electrician, cleaner…"
+              placeholder={t('providers_search')}
               aria-label="Search providers"
               className="h-12 ps-10 pe-10 text-base"
               value={searchQuery}
@@ -329,14 +331,14 @@ const Providers = () => {
             <Select value={sortBy} onValueChange={setSortBy}>
               <SelectTrigger aria-label="Sort by" className="h-9 w-auto gap-1.5 rounded-full px-3 text-sm">
                 <ArrowUpDown className="h-4 w-4 text-muted-foreground" />
-                <SelectValue placeholder="Sort" />
+                <SelectValue placeholder={t('providers_sort_placeholder')} />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="rating">Top rated</SelectItem>
-                <SelectItem value="price-low">Lowest price</SelectItem>
-                <SelectItem value="price-high">Highest price</SelectItem>
-                <SelectItem value="experience">Most experienced</SelectItem>
-                <SelectItem value="newest">Newest</SelectItem>
+                <SelectItem value="rating"{t('providers_top_rated')}/SelectItem>
+                <SelectItem value="price-low"{t('providers_low_price')}/SelectItem>
+                <SelectItem value="price-high"{t('providers_high_price')}/SelectItem>
+                <SelectItem value="experience"{t('providers_experienced')}/SelectItem>
+                <SelectItem value="newest"{t('providers_newest')}/SelectItem>
               </SelectContent>
             </Select>
             <Button variant={showMap ? "secondary" : "ghost"} size="sm" onClick={() => setShowMap(!showMap)} className="ms-auto h-9 gap-1.5 rounded-full px-2.5 sm:px-3" aria-pressed={showMap} aria-label={showMap ? "Hide map" : "Show map"}>
@@ -350,8 +352,8 @@ const Providers = () => {
           <Drawer open={filtersOpen} onOpenChange={setFiltersOpen}>
             <DrawerContent className="flex max-h-[88dvh] flex-col">
               <DrawerHeader className="flex items-center justify-between pb-2 text-start">
-                <DrawerTitle>Filters</DrawerTitle>
-                <Button variant="ghost" size="sm" onClick={clearFilters}>Clear all</Button>
+                <DrawerTitle{t('providers_filters')}/DrawerTitle>
+                <Button variant="ghost" size="sm" onClick={clearFilters}{t('providers_clear')}/Button>
               </DrawerHeader>
               <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-4">{filterFields}</div>
               <div className="shrink-0 border-t border-border bg-background p-4 pb-safe">
@@ -363,8 +365,8 @@ const Providers = () => {
           <Sheet open={filtersOpen} onOpenChange={setFiltersOpen}>
             <SheetContent side="right" className="flex w-full flex-col p-0 sm:max-w-md">
               <SheetHeader className="flex-row items-center justify-between space-y-0 border-b border-border p-5">
-                <SheetTitle>Filters</SheetTitle>
-                <Button variant="ghost" size="sm" onClick={clearFilters} className="me-8">Clear all</Button>
+                <SheetTitle{t('providers_filters')}/SheetTitle>
+                <Button variant="ghost" size="sm" onClick={clearFilters} className="me-8"{t('providers_clear')}/Button>
               </SheetHeader>
               <div className="flex-1 overflow-y-auto p-5">{filterFields}</div>
               <div className="border-t border-border p-5">
@@ -402,7 +404,7 @@ const Providers = () => {
                   ))}
                 </>
               ) : filteredProviders.length === 0 ? (
-                <div className="col-span-full rounded-2xl border border-dashed border-border py-12 text-center"><p className="font-medium">No providers match your filters</p><Button variant="link" onClick={clearFilters}>Clear all filters</Button></div>
+                <div className="col-span-full rounded-2xl border border-dashed border-border py-12 text-center"><p className="font-medium"{t('providers_none')}/p><Button variant="link" onClick={clearFilters}{t('providers_clear_filters')}/Button></div>
               ) : (
                 <AnimatePresence mode="wait">
                   {filteredProviders.map((provider, index) => (
