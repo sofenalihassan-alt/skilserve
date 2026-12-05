@@ -10,9 +10,7 @@ export const FAQ = () => {
     <section className="bg-muted/20 py-20 sm:py-28">
       <div className="container mx-auto px-4">
         <div className="mx-auto max-w-3xl text-center">
-          <span className="text-sm font-semibold uppercase tracking-wider text-primary">
-            FAQ
-          </span>
+          <span className="text-sm font-semibold text-primary">{t('faq_label')}</span>
 
           <h2 className="mt-3 text-4xl font-extrabold tracking-[-0.045em] text-foreground sm:text-5xl">
             {t('faq_title')}
