@@ -225,7 +225,7 @@ const Providers = () => {
   const filterFields = (
     <div className="space-y-6">
       <section className="space-y-3">
-        <h3 className="text-sm font-semibold">Service</h3>
+        <h3 className="text-sm font-semibold">{t('providers_service')}</h3>
         <div className="flex flex-wrap gap-2">
           {categories.map((c) => (
             <button key={c} type="button" onClick={() => setCategory(c)} className={chip(category === c) + " capitalize"} aria-pressed={category === c}>
@@ -236,7 +236,7 @@ const Providers = () => {
       </section>
       <section className="space-y-3">
         <div className="flex items-center justify-between">
-          <h3 className="text-sm font-semibold">Price per hour</h3>
+          <h3 className="text-sm font-semibold">{t('providers_price_hour')}</h3>
           <span className="text-sm text-muted-foreground">Rs. {priceRange[0]} – {priceRange[1]}</span>
         </div>
         <Slider value={priceRange} onValueChange={setPriceRange} max={2000} step={50} aria-label="Price range" />
