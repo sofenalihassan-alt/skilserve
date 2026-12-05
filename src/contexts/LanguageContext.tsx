@@ -13,40 +13,40 @@ const translations: Record<string, Record<Language, string>> = {
   'skill_serve': { en: 'Skill Serve', ur: 'سکل سرو' },
   'home': { en: 'Home', ur: 'ہوم' },
   'find_services': { en: 'Find Services', ur: 'خدمات تلاش کریں' },
-  'emergency': { en: 'Emergency', ur: 'ایمرجنسی' },
-  'become_provider': { en: 'Become a Provider', ur: 'فراہم کنندہ بنیں' },
+  'emergency': { en: 'Emergency', ur: 'ہنگامی مدد' },
+  'become_provider': { en: 'Become a Provider', ur: 'اپنی خدمات پیش کریں' },
   'account': { en: 'Account', ur: 'اکاؤنٹ' },
-  'login': { en: 'Login', ur: 'لاگ ان' },
+  'login': { en: 'Login', ur: 'داخل ہوں' },
   'profile': { en: 'Profile', ur: 'پروفائل' },
-  'my_bookings': { en: 'My Bookings', ur: 'میری بکنگز' },
+  'my_bookings': { en: 'My Bookings', ur: 'میری طے شدہ خدمات' },
   'messages': { en: 'Messages', ur: 'پیغامات' },
-  'logout': { en: 'Logout', ur: 'لاگ آؤٹ' },
+  'logout': { en: 'Logout', ur: 'اکاؤنٹ سے باہر نکلیں' },
   
   // Hero
-  'hero_title_1': { en: 'Find Trusted Service Providers', ur: 'قابل اعتماد خدمات فراہم کنندگان تلاش کریں' },
+  'hero_title_1': { en: 'Find Trusted Service Providers', ur: 'قابلِ اعتماد ماہرینِ خدمات تلاش کریں' },
   'hero_title_2': { en: 'Near You', ur: 'آپ کے قریب' },
-  'hero_subtitle': { en: 'Connect with verified professionals for all your home and business needs. Available 24/7 for emergencies.', ur: 'اپنے گھر اور کاروباری ضروریات کے لیے تصدیق شدہ پیشہ ور افراد سے جڑیں۔ ایمرجنسی کے لیے 24/7 دستیاب۔' },
-  'search_placeholder': { en: 'Search for services (plumber, electrician...)', ur: 'خدمات تلاش کریں (پلمبر، الیکٹریشن...)' },
+  'hero_subtitle': { en: 'Connect with verified professionals for all your home and business needs. Available 24/7 for emergencies.', ur: 'گھر اور کاروبار کے ہر کام کے لیے جانچے پرکھے ماہرین سے رابطہ کریں۔ ہنگامی ضرورت کے وقت دن رات مدد دستیاب ہے۔' },
+  'search_placeholder': { en: 'Search for services (plumber, electrician...)', ur: 'درکار کام تلاش کریں، مثلاً نل ساز یا بجلی کا ماہر' },
   'location_placeholder': { en: 'Your location', ur: 'آپ کا مقام' },
   
   // Service Categories
   'popular_services': { en: 'Popular Services', ur: 'مقبول خدمات' },
-  'providers_count': { en: 'providers', ur: 'فراہم کنندگان' },
+  'providers_count': { en: 'providers', ur: 'ماہرین' },
   
   // Why Choose
-  'why_choose': { en: 'Why Choose Skill Serve?', ur: 'سکل سرو کیوں؟' },
-  'verified_providers': { en: 'Verified Providers', ur: 'تصدیق شدہ فراہم کنندگان' },
-  'verified_desc': { en: 'All service providers are background checked and verified', ur: 'تمام خدمات فراہم کنندگان کی تصدیق شدہ ہیں' },
+  'why_choose': { en: 'Why Choose Skill Serve?', ur: 'سکل سرو ہی کیوں منتخب کریں؟' },
+  'verified_providers': { en: 'Verified Providers', ur: 'جانچے پرکھے ماہرین' },
+  'verified_desc': { en: 'All service providers are background checked and verified', ur: 'ہر ماہر کی شناخت اور فراہم کردہ معلومات کی جانچ کی جاتی ہے۔' },
   'secure_contact': { en: 'Secure Contact', ur: 'محفوظ رابطہ' },
-  'secure_desc': { en: 'Your privacy is protected with our secure messaging system', ur: 'آپ کی رازداری ہمارے محفوظ پیغام رسانی کے نظام سے محفوظ ہے' },
+  'secure_desc': { en: 'Your privacy is protected with our secure messaging system', ur: 'محفوظ پیغام رسانی کے ذریعے آپ کی ذاتی معلومات اور گفتگو کو تحفظ دیا جاتا ہے۔' },
   'quick_response': { en: 'Quick Response', ur: 'فوری جواب' },
-  'quick_desc': { en: 'Get connected with nearby providers in seconds', ur: 'سیکنڈوں میں قریبی فراہم کنندگان سے جڑیں' },
+  'quick_desc': { en: 'Get connected with nearby providers in seconds', ur: 'اپنے آس پاس موجود ماہرین سے چند لمحوں میں رابطہ قائم کریں۔' },
   
   // Emergency
-  'emergency_services': { en: 'Emergency Services', ur: 'ایمرجنسی خدمات' },
+  'emergency_services': { en: 'Emergency Services', ur: 'ہنگامی خدمات' },
   'emergency_24_7': { en: '24/7 Emergency Services', ur: '24/7 ایمرجنسی خدمات' },
   'emergency_desc': { en: 'Need urgent help? Our verified emergency service providers are available round the clock. Quick response time guaranteed.', ur: 'فوری مدد چاہیے؟ ہمارے تصدیق شدہ ایمرجنسی خدمات فراہم کنندگان چوبیس گھنٹے دستیاب ہیں۔' },
-  'view_emergency': { en: 'View Emergency Services', ur: 'ایمرجنسی خدمات دیکھیں' },
+  'view_emergency': { en: 'View Emergency Services', ur: 'ہنگامی خدمات دیکھیں' },
   'available_24_7': { en: 'Available 24/7', ur: '24/7 دستیاب' },
   
   // Stats
@@ -225,6 +225,31 @@ const translations: Record<string, Record<Language, string>> = {
   'name_required': { en: 'Please enter a name.', ur: 'براہ کرم نام درج کریں۔' },
   'delete_failed': { en: 'Could not delete.', ur: 'حذف نہیں ہو سکا۔' },
   
+
+  // Homepage headings and service categories
+  'category_eyebrow': { en: 'Find the right professional', ur: 'اپنے کام کے لیے درست ماہر منتخب کریں' },
+  'categories_description': { en: 'Browse trusted professionals by service category and find the help you need near you.', ur: 'کام کی قسم کے مطابق قابلِ اعتماد ماہرین دیکھیں اور اپنے قریب مطلوبہ مدد حاصل کریں۔' },
+  'electrician': { en: 'Electrician', ur: 'بجلی کا ماہر' },
+  'plumber': { en: 'Plumber', ur: 'نل اور پانی کی مرمت کا ماہر' },
+  'painter': { en: 'Painter', ur: 'رنگ و روغن کا ماہر' },
+  'carpenter': { en: 'Carpenter', ur: 'بڑھئی' },
+  'cleaner': { en: 'Cleaner', ur: 'صفائی کا کارکن' },
+  'hvac': { en: 'Heating & Cooling', ur: 'گرمی اور ٹھنڈک کے نظام کا ماہر' },
+  'landscaping': { en: 'Landscaping', ur: 'باغبانی اور سبزہ کاری' },
+  'handyman': { en: 'Handyman', ur: 'گھریلو مرمت کا ماہر' },
+  'roofing': { en: 'Roofing', ur: 'چھت کی مرمت کا ماہر' },
+  'pest_control': { en: 'Pest Control', ur: 'کیڑے مکوڑوں سے نجات' },
+  'appliance_repair': { en: 'Appliance Repair', ur: 'گھریلو برقی آلات کی مرمت' },
+  'moving': { en: 'Movers & Packers', ur: 'سامان کی منتقلی اور پیکنگ' },
+  'security': { en: 'Security & CCTV', ur: 'حفاظتی انتظامات اور نگرانی کے کیمرے' },
+  'tiling': { en: 'Tiling & Flooring', ur: 'ٹائلیں لگانے اور فرش بنانے کا کام' },
+  'view_providers': { en: 'View providers', ur: 'ماہرین دیکھیں' },
+  'view_all_providers': { en: 'View all service providers', ur: 'تمام ماہرینِ خدمات دیکھیں' },
+  'why_skill_serve': { en: 'Why Skill Serve', ur: 'سکل سرو کی خصوصیات' },
+  'why_skill_serve_desc': { en: 'Find trusted professionals with confidence through a platform built around verification, privacy, and fast connections.', ur: 'ایسے قابلِ اعتماد پلیٹ فارم کے ذریعے ماہرین منتخب کریں جہاں شناخت کی جانچ، ذاتی معلومات کا تحفظ اور فوری رابطے کو ترجیح دی جاتی ہے۔' },
+  'emergency_desc': { en: 'Need urgent help? Our verified emergency service providers are available round the clock. Quick response time guaranteed.', ur: 'کیا آپ کو فوری مدد درکار ہے؟ ہنگامی خدمات کے جانچے پرکھے ماہرین دن رات دستیاب ہیں اور جلد جواب دینے کی کوشش کرتے ہیں۔' },
+  'available_24_7': { en: 'Available 24/7', ur: 'دن رات دستیاب' },
+
   'error': { en: 'Error', ur: 'خرابی' },
 };
 
@@ -271,7 +296,7 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
   return (
     <LanguageContext.Provider value={{ language, setLanguage, t }}>
       <div
-        className={language === 'ur' ? 'font-urdu leading-loose' : ''}
+        className={language === 'ur' ? 'font-urdu urdu-content' : ''}
         dir={language === 'ur' ? 'rtl' : 'ltr'}
         style={{
           transition: 'opacity 0.3s ease',
