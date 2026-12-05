@@ -87,7 +87,7 @@ const DashboardTab = () => {
         ))}
       </div>
       <Card>
-        <CardHeader><CardTitle>Booking Status Breakdown</CardTitle></CardHeader>
+        <CardHeader><CardTitle>{t('admin_booking_breakdown')}</CardTitle></CardHeader>
         <CardContent>
           <div className="flex flex-wrap gap-3">
             {Object.entries(bookingCounts).map(([status, count]) => (
@@ -133,10 +133,10 @@ const UsersTab = () => {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Name</TableHead>
-                  <TableHead>Phone</TableHead>
-                  <TableHead>City</TableHead>
-                  <TableHead>Joined</TableHead>
+                  <TableHead>{t('admin_name')}</TableHead>
+                  <TableHead>{t('admin_phone')}</TableHead>
+                  <TableHead>{t('admin_city')}</TableHead>
+                  <TableHead>{t('admin_joined')}</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -245,8 +245,8 @@ const ProvidersTab = () => {
       <Select value={filter} onValueChange={setFilter}>
         <SelectTrigger className="w-48"><SelectValue /></SelectTrigger>
         <SelectContent>
-          <SelectItem value="all">All Providers</SelectItem>
-          <SelectItem value="pending">Pending Approval</SelectItem>
+          <SelectItem value="all">{t('admin_all_providers')}</SelectItem>
+          <SelectItem value="pending">{t('admin_pending_approval')}</SelectItem>
           <SelectItem value="approved">{t('admin_approved')}</SelectItem>
           <SelectItem value="suspended">{t('admin_suspended')}</SelectItem>
         </SelectContent>
@@ -455,20 +455,20 @@ const ContentTab = () => {
         <CardHeader className="flex flex-row items-center justify-between">
           <div>
             <CardTitle>{t('admin_testimonials')}</CardTitle>
-            <CardDescription>Manage customer testimonials shown on the homepage</CardDescription>
+            <CardDescription>{t('admin_manage_testimonials')}</CardDescription>
           </div>
           <Dialog open={showAdd} onOpenChange={setShowAdd}>
             <DialogTrigger asChild>
               <Button size="sm"><Plus className="h-4 w-4 mr-1" /> Add</Button>
             </DialogTrigger>
             <DialogContent>
-              <DialogHeader><DialogTitle>Add Testimonial</DialogTitle></DialogHeader>
+              <DialogHeader><DialogTitle>{t('admin_add_testimonial')}</DialogTitle></DialogHeader>
               <div className="space-y-3">
-                <div><Label>Name</Label><Input value={newItem.name} onChange={(e) => setNewItem({ ...newItem, name: e.target.value })} /></div>
-                <div><Label>Role</Label><Input value={newItem.role} onChange={(e) => setNewItem({ ...newItem, role: e.target.value })} /></div>
-                <div><Label>Quote</Label><Textarea value={newItem.quote} onChange={(e) => setNewItem({ ...newItem, quote: e.target.value })} /></div>
-                <div><Label>Rating (1-5)</Label><Input type="number" min={1} max={5} value={newItem.rating} onChange={(e) => setNewItem({ ...newItem, rating: parseInt(e.target.value) || 5 })} /></div>
-                <Button onClick={handleAddTestimonial} className="w-full">Add Testimonial</Button>
+                <div><Label>{t('admin_name')}</Label><Input value={newItem.name} onChange={(e) => setNewItem({ ...newItem, name: e.target.value })} /></div>
+                <div><Label>{t('admin_role')}</Label><Input value={newItem.role} onChange={(e) => setNewItem({ ...newItem, role: e.target.value })} /></div>
+                <div><Label>{t('admin_quote')}</Label><Textarea value={newItem.quote} onChange={(e) => setNewItem({ ...newItem, quote: e.target.value })} /></div>
+                <div><Label>{t('admin_rating')}</Label><Input type="number" min={1} max={5} value={newItem.rating} onChange={(e) => setNewItem({ ...newItem, rating: parseInt(e.target.value) || 5 })} /></div>
+                <Button onClick={handleAddTestimonial} className="w-full">{t('admin_add_testimonial')}</Button>
               </div>
             </DialogContent>
           </Dialog>
@@ -495,14 +495,14 @@ const ContentTab = () => {
       {/* Edit Dialog */}
       <Dialog open={!!editItem} onOpenChange={() => setEditItem(null)}>
         <DialogContent>
-          <DialogHeader><DialogTitle>Edit Testimonial</DialogTitle></DialogHeader>
+          <DialogHeader><DialogTitle>{t('admin_edit_testimonial')}</DialogTitle></DialogHeader>
           {editItem && (
             <div className="space-y-3">
-              <div><Label>Name</Label><Input value={editItem.name} onChange={(e) => setEditItem({ ...editItem, name: e.target.value })} /></div>
-              <div><Label>Role</Label><Input value={editItem.role} onChange={(e) => setEditItem({ ...editItem, role: e.target.value })} /></div>
-              <div><Label>Quote</Label><Textarea value={editItem.quote} onChange={(e) => setEditItem({ ...editItem, quote: e.target.value })} /></div>
-              <div><Label>Rating (1-5)</Label><Input type="number" min={1} max={5} value={editItem.rating} onChange={(e) => setEditItem({ ...editItem, rating: parseInt(e.target.value) || 5 })} /></div>
-              <Button onClick={handleUpdateTestimonial} className="w-full">Save Changes</Button>
+              <div><Label>{t('admin_name')}</Label><Input value={editItem.name} onChange={(e) => setEditItem({ ...editItem, name: e.target.value })} /></div>
+              <div><Label>{t('admin_role')}</Label><Input value={editItem.role} onChange={(e) => setEditItem({ ...editItem, role: e.target.value })} /></div>
+              <div><Label>{t('admin_quote')}</Label><Textarea value={editItem.quote} onChange={(e) => setEditItem({ ...editItem, quote: e.target.value })} /></div>
+              <div><Label>{t('admin_rating')}</Label><Input type="number" min={1} max={5} value={editItem.rating} onChange={(e) => setEditItem({ ...editItem, rating: parseInt(e.target.value) || 5 })} /></div>
+              <Button onClick={handleUpdateTestimonial} className="w-full">{t('admin_save')}</Button>
             </div>
           )}
         </DialogContent>
@@ -512,7 +512,7 @@ const ContentTab = () => {
       <Card>
         <CardHeader>
           <CardTitle>{t('admin_feedback')}</CardTitle>
-          <CardDescription>User-submitted feedback and ratings</CardDescription>
+          <CardDescription>{t('admin_feedback_desc')}</CardDescription>
         </CardHeader>
         <CardContent>
           <div className="space-y-3">
@@ -597,7 +597,7 @@ const SettingsTab = () => {
       <Card>
         <CardHeader>
           <CardTitle>{t('admin_settings_title')}</CardTitle>
-          <CardDescription>These settings are displayed on the Contact page and used across the platform.</CardDescription>
+          <CardDescription>{t('admin_settings_desc')}</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="space-y-2">
@@ -615,7 +615,7 @@ const SettingsTab = () => {
           <div className="space-y-2">
             <Label>{t('admin_terms_version')}</Label>
             <Input value={platformSettings.terms_version || ''} onChange={(e) => setPlatformSettings({ ...platformSettings, terms_version: e.target.value })} placeholder="e.g. 1.1" />
-            <p className="text-xs text-muted-foreground">Changing this will require all users to re-accept the Terms of Service.</p>
+            <p className="text-xs text-muted-foreground">{t('admin_terms_warning')}</p>
           </div>
           <Button onClick={handleSavePlatformSettings} disabled={savingSettings} size="sm">
             {savingSettings ? 'Saving...' : 'Save Settings'}
@@ -629,23 +629,23 @@ const SettingsTab = () => {
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="space-y-2">
-            <Label>Change Email</Label>
+            <Label>{t('admin_change_email')}</Label>
             <Input value={newEmail} onChange={(e) => setNewEmail(e.target.value)} placeholder="New email address" type="email" />
-            <Button onClick={handleUpdateEmail} disabled={updating || !newEmail} size="sm">Update Email</Button>
+            <Button onClick={handleUpdateEmail} disabled={updating || !newEmail} size="sm">{t('admin_update_email')}</Button>
           </div>
         </CardContent>
       </Card>
       <Card>
         <CardHeader>
-          <CardTitle>Change Password</CardTitle>
+          <CardTitle>{t('admin_change_password')}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="space-y-2">
-            <Label>New Password</Label>
+            <Label>{t('admin_new_password')}</Label>
             <Input value={newPassword} onChange={(e) => setNewPassword(e.target.value)} type="password" placeholder="••••••••" />
           </div>
           <div className="space-y-2">
-            <Label>Confirm Password</Label>
+            <Label>{t('admin_confirm_password')}</Label>
             <Input value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} type="password" placeholder="••••••••" />
           </div>
           <Button onClick={handleUpdatePassword} disabled={updating || !newPassword} size="sm">{t('admin_update_password')}</Button>
