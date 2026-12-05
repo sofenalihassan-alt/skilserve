@@ -221,10 +221,10 @@ const Auth = () => {
         <Card className="max-w-md mx-auto p-8">
           <div className="text-center mb-8">
             <h1 className="text-3xl font-bold mb-2">
-              {activeTab === "login" ? "Welcome Back" : "Create Account"}
+              {activeTab === "login" ? t('auth_welcome') : t('auth_create')}
             </h1>
             <p className="text-muted-foreground">
-              {activeTab === "login" ? "Login to continue" : "Sign up to get started"}
+              {activeTab === "login" ? t('auth_login_continue') : t('auth_signup_start')}
             </p>
           </div>
 
@@ -232,11 +232,11 @@ const Auth = () => {
             <TabsList className="grid w-full grid-cols-2 mb-8">
               <TabsTrigger value="login" className="flex items-center gap-2">
                 <LogIn className="h-4 w-4" />
-                Login
+                {t('auth_login')}
               </TabsTrigger>
               <TabsTrigger value="signup" className="flex items-center gap-2">
                 <UserPlus className="h-4 w-4" />
-                Sign Up
+                {t('auth_sign_up')}
               </TabsTrigger>
             </TabsList>
 
@@ -250,9 +250,7 @@ const Auth = () => {
                   aria-pressed={userType === "user"}
                   className="flex items-center gap-2"
                 >
-                  <User className="h-4 w-4" />
-                  User
-                </Button>
+                  <User className="h-4 w-4" /> {t('auth_user')} </Button>
                 <Button
                   type="button"
                   variant={userType === "provider" ? "default" : "outline"}
@@ -260,9 +258,7 @@ const Auth = () => {
                   aria-pressed={userType === "provider"}
                   className="flex items-center gap-2"
                 >
-                  <Briefcase className="h-4 w-4" />
-                  Provider
-                </Button>
+                  <Briefcase className="h-4 w-4" /> {t('auth_provider')} </Button>
               </div>
             </div>
 
