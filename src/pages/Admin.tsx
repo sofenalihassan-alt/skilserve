@@ -22,6 +22,7 @@ import { format } from "date-fns";
 import { AdminVerificationTab, AdminDisputesTab } from "@/components/admin/AdminVerificationAndDisputes";
 import { AdminAnalyticsTab } from "@/components/admin/AdminAnalytics";
 import Seo from "@/components/Seo";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 
 // ─── Dashboard Tab ───
@@ -138,9 +139,9 @@ const UsersTab = () => {
               </TableHeader>
               <TableBody>
                 {loading ? (
-                  <TableRow><TableCell colSpan={4} className="text-center py-8">Loading...</TableCell></TableRow>
+                  <TableRow><TableCell colSpan={4} className="text-center py-8"{t('admin_loading')}/TableCell></TableRow>
                 ) : filtered.length === 0 ? (
-                  <TableRow><TableCell colSpan={4} className="text-center py-8">No users found</TableCell></TableRow>
+                  <TableRow><TableCell colSpan={4} className="text-center py-8"{t('admin_no_users')}/TableCell></TableRow>
                 ) : filtered.map((u) => (
                   <TableRow key={u.id}>
                     <TableCell className="font-medium">{u.full_name || '—'}</TableCell>
@@ -243,8 +244,8 @@ const ProvidersTab = () => {
         <SelectContent>
           <SelectItem value="all">All Providers</SelectItem>
           <SelectItem value="pending">Pending Approval</SelectItem>
-          <SelectItem value="approved">Approved & Active</SelectItem>
-          <SelectItem value="suspended">Suspended</SelectItem>
+          <SelectItem value="approved"{t('admin_approved')}/SelectItem>
+          <SelectItem value="suspended"{t('admin_suspended')}/SelectItem>
         </SelectContent>
       </Select>
       <Card>
@@ -253,19 +254,19 @@ const ProvidersTab = () => {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Business Name</TableHead>
-                  <TableHead>Owner</TableHead>
-                  <TableHead>Category</TableHead>
-                  <TableHead>Rate</TableHead>
-                  <TableHead>Status</TableHead>
-                  <TableHead>Actions</TableHead>
+                  <TableHead{t('admin_business')}/TableHead>
+                  <TableHead{t('admin_owner')}/TableHead>
+                  <TableHead{t('admin_category')}/TableHead>
+                  <TableHead{t('admin_rate')}/TableHead>
+                  <TableHead{t('admin_status')}/TableHead>
+                  <TableHead{t('admin_actions')}/TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {loading ? (
-                  <TableRow><TableCell colSpan={6} className="text-center py-8">Loading...</TableCell></TableRow>
+                  <TableRow><TableCell colSpan={6} className="text-center py-8"{t('admin_loading')}/TableCell></TableRow>
                 ) : filtered.length === 0 ? (
-                  <TableRow><TableCell colSpan={6} className="text-center py-8">No providers found</TableCell></TableRow>
+                  <TableRow><TableCell colSpan={6} className="text-center py-8"{t('admin_no_providers')}/TableCell></TableRow>
                 ) : filtered.map((p) => (
                   <TableRow key={p.id}>
                     <TableCell className="font-medium">{p.business_name}</TableCell>
@@ -274,11 +275,11 @@ const ProvidersTab = () => {
                     <TableCell>₨{p.hourly_rate}/hr</TableCell>
                     <TableCell>
                       {!p.is_approved ? (
-                        <Badge variant="secondary" className="border border-warning/40 bg-warning/15 text-foreground">Pending</Badge>
+                        <Badge variant="secondary" className="border border-warning/40 bg-warning/15 text-foreground"{t('admin_pending')}/Badge>
                       ) : p.is_active ? (
-                        <Badge variant="secondary" className="bg-green-100 text-green-800">Active</Badge>
+                        <Badge variant="secondary" className="bg-green-100 text-green-800"{t('admin_active')}/Badge>
                       ) : (
-                        <Badge variant="destructive">Suspended</Badge>
+                        <Badge variant="destructive"{t('admin_suspended')}/Badge>
                       )}
                     </TableCell>
                     <TableCell>
@@ -339,12 +340,12 @@ const BookingsTab = () => {
       <Select value={statusFilter} onValueChange={setStatusFilter}>
         <SelectTrigger className="w-48"><SelectValue /></SelectTrigger>
         <SelectContent>
-          <SelectItem value="all">All Statuses</SelectItem>
-          <SelectItem value="pending">Pending</SelectItem>
-          <SelectItem value="confirmed">Confirmed</SelectItem>
-          <SelectItem value="in_progress">In Progress</SelectItem>
-          <SelectItem value="completed">Completed</SelectItem>
-          <SelectItem value="cancelled">Cancelled</SelectItem>
+          <SelectItem value="all"{t('admin_all_status')}/SelectItem>
+          <SelectItem value="pending"{t('admin_pending')}/SelectItem>
+          <SelectItem value="confirmed"{t('admin_confirmed')}/SelectItem>
+          <SelectItem value="in_progress"{t('admin_progress')}/SelectItem>
+          <SelectItem value="completed"{t('admin_completed')}/SelectItem>
+          <SelectItem value="cancelled"{t('admin_cancelled')}/SelectItem>
         </SelectContent>
       </Select>
       <Card>
@@ -353,18 +354,18 @@ const BookingsTab = () => {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Service</TableHead>
-                  <TableHead>Date</TableHead>
-                  <TableHead>Amount</TableHead>
-                  <TableHead>Status</TableHead>
-                  <TableHead>Actions</TableHead>
+                  <TableHead{t('admin_service')}/TableHead>
+                  <TableHead{t('admin_date')}/TableHead>
+                  <TableHead{t('admin_amount')}/TableHead>
+                  <TableHead{t('admin_status')}/TableHead>
+                  <TableHead{t('admin_actions')}/TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {loading ? (
-                  <TableRow><TableCell colSpan={5} className="text-center py-8">Loading...</TableCell></TableRow>
+                  <TableRow><TableCell colSpan={5} className="text-center py-8"{t('admin_loading')}/TableCell></TableRow>
                 ) : filtered.length === 0 ? (
-                  <TableRow><TableCell colSpan={5} className="text-center py-8">No bookings found</TableCell></TableRow>
+                  <TableRow><TableCell colSpan={5} className="text-center py-8"{t('admin_no_bookings')}/TableCell></TableRow>
                 ) : filtered.map((b) => (
                   <TableRow key={b.id}>
                     <TableCell className="font-medium max-w-[200px] truncate">{b.service_description}</TableCell>
@@ -375,11 +376,11 @@ const BookingsTab = () => {
                       <Select onValueChange={(val) => handleStatusChange(b.id, val as "pending" | "confirmed" | "in_progress" | "completed" | "cancelled")}>
                         <SelectTrigger className="w-32 h-8"><SelectValue placeholder="Change" /></SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="pending">Pending</SelectItem>
-                          <SelectItem value="confirmed">Confirmed</SelectItem>
-                          <SelectItem value="in_progress">In Progress</SelectItem>
-                          <SelectItem value="completed">Completed</SelectItem>
-                          <SelectItem value="cancelled">Cancelled</SelectItem>
+                          <SelectItem value="pending"{t('admin_pending')}/SelectItem>
+                          <SelectItem value="confirmed"{t('admin_confirmed')}/SelectItem>
+                          <SelectItem value="in_progress"{t('admin_progress')}/SelectItem>
+                          <SelectItem value="completed"{t('admin_completed')}/SelectItem>
+                          <SelectItem value="cancelled"{t('admin_cancelled')}/SelectItem>
                         </SelectContent>
                       </Select>
                     </TableCell>
@@ -448,7 +449,7 @@ const ContentTab = () => {
       <Card>
         <CardHeader className="flex flex-row items-center justify-between">
           <div>
-            <CardTitle>Testimonials</CardTitle>
+            <CardTitle{t('admin_testimonials')}/CardTitle>
             <CardDescription>Manage customer testimonials shown on the homepage</CardDescription>
           </div>
           <Dialog open={showAdd} onOpenChange={setShowAdd}>
@@ -505,13 +506,13 @@ const ContentTab = () => {
       {/* Feedback */}
       <Card>
         <CardHeader>
-          <CardTitle>Website Feedback</CardTitle>
+          <CardTitle{t('admin_feedback')}/CardTitle>
           <CardDescription>User-submitted feedback and ratings</CardDescription>
         </CardHeader>
         <CardContent>
           <div className="space-y-3">
             {feedback.length === 0 ? (
-              <p className="text-muted-foreground text-center py-4">No feedback yet</p>
+              <p className="text-muted-foreground text-center py-4"{t('admin_no_feedback')}/p>
             ) : feedback.map((f) => (
               <div key={f.id} className="flex items-start justify-between p-3 border rounded-lg">
                 <div className="flex-1">
@@ -589,24 +590,24 @@ const SettingsTab = () => {
     <div className="space-y-6 max-w-lg">
       <Card>
         <CardHeader>
-          <CardTitle>Contact & Platform Settings</CardTitle>
+          <CardTitle{t('admin_settings_title')}/CardTitle>
           <CardDescription>These settings are displayed on the Contact page and used across the platform.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="space-y-2">
-            <Label>Contact Phone</Label>
+            <Label{t('admin_contact_phone')}/Label>
             <Input value={platformSettings.contact_phone || ''} onChange={(e) => setPlatformSettings({ ...platformSettings, contact_phone: e.target.value })} />
           </div>
           <div className="space-y-2">
-            <Label>Contact Email</Label>
+            <Label{t('admin_contact_email')}/Label>
             <Input value={platformSettings.contact_email || ''} onChange={(e) => setPlatformSettings({ ...platformSettings, contact_email: e.target.value })} />
           </div>
           <div className="space-y-2">
-            <Label>Support Hours</Label>
+            <Label{t('admin_support_hours')}/Label>
             <Input value={platformSettings.support_hours || ''} onChange={(e) => setPlatformSettings({ ...platformSettings, support_hours: e.target.value })} />
           </div>
           <div className="space-y-2">
-            <Label>Terms Version</Label>
+            <Label{t('admin_terms_version')}/Label>
             <Input value={platformSettings.terms_version || ''} onChange={(e) => setPlatformSettings({ ...platformSettings, terms_version: e.target.value })} placeholder="e.g. 1.1" />
             <p className="text-xs text-muted-foreground">Changing this will require all users to re-accept the Terms of Service.</p>
           </div>
@@ -617,7 +618,7 @@ const SettingsTab = () => {
       </Card>
       <Card>
         <CardHeader>
-          <CardTitle>Admin Account</CardTitle>
+          <CardTitle{t('admin_account')}/CardTitle>
           <CardDescription>Current email: {user?.email}</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -650,6 +651,7 @@ const SettingsTab = () => {
 
 // ─── Main Admin Page ───
 const Admin = () => {
+  const { t } = useLanguage();
   return (
     <div className="min-h-screen bg-background pb-20 md:pb-0">
       <Seo title={"Admin Dashboard | Skill Serve"} description={"Internal Skill Serve admin dashboard for managing providers, bookings, disputes and platform settings."} noindex />
@@ -660,8 +662,8 @@ const Admin = () => {
             <Shield className="h-6 w-6 text-primary" />
           </div>
           <div>
-            <h1 className="text-3xl font-bold">Admin Panel</h1>
-            <p className="text-muted-foreground">Manage your platform</p>
+            <h1 className="text-3xl font-bold"{t('admin_panel')}/h1>
+            <p className="text-muted-foreground"{t('admin_manage')}/p>
           </div>
         </div>
 
