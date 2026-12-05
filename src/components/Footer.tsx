@@ -50,9 +50,7 @@ export const Footer = () => {
 
           {/* Services */}
           <div className="space-y-4">
-            <h4 className="text-sm font-semibold uppercase tracking-wider text-foreground">
-              Services
-            </h4>
+            <h4 className="text-sm font-semibold tracking-normal text-foreground">{t('footer_services')}</h4>
 
             <div className="flex flex-col gap-2.5 text-sm text-muted-foreground">
               <Link
@@ -80,9 +78,7 @@ export const Footer = () => {
 
           {/* Quick Links */}
           <div className="space-y-4">
-            <h4 className="text-sm font-semibold uppercase tracking-wider text-foreground">
-              Quick Links
-            </h4>
+            <h4 className="text-sm font-semibold tracking-normal text-foreground">{t('footer_quick_links')}</h4>
 
             <div className="flex flex-col gap-2.5 text-sm text-muted-foreground">
               <Link
