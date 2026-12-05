@@ -3,8 +3,10 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { supabase } from "@/integrations/supabase/client";
 import Seo from "@/components/Seo";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 const TermsOfService = () => {
+  const { t } = useLanguage();
   const [version, setVersion] = useState("1.0");
 
   useEffect(() => {
@@ -17,7 +19,7 @@ const TermsOfService = () => {
       <Seo title={"Terms of Service | Skill Serve"} description={"Read the terms and conditions that govern the use of Skill Serve, our marketplace connecting customers with verified service providers."} />
       <Header />
       <div className="container mx-auto px-4 py-10 max-w-3xl prose prose-sm dark:prose-invert">
-        <h1>Terms of Service</h1>
+        <h1>{t('legal_terms')}</h1>
         <p className="text-muted-foreground text-sm">Version {version} — Last updated: April 2026</p>
 
         <h2>1. Acceptance of Terms</h2>
