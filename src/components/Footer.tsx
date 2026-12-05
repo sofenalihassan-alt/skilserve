@@ -21,8 +21,7 @@ export const Footer = () => {
             </Link>
 
             <p className="max-w-md text-sm leading-7 text-muted-foreground">
-              {t("skill_serve")} — Your trusted platform for professional
-              services.
+              {t('footer_tagline')}
             </p>
 
             <div className="space-y-2 pt-1">
@@ -44,7 +43,7 @@ export const Footer = () => {
 
               <div className="flex items-center gap-2 text-sm text-muted-foreground">
                 <MapPin className="h-4 w-4 shrink-0" />
-                <span>Pakistan</span>
+                <span>{t('footer_country')}</span>
               </div>
             </div>
           </div>
@@ -120,7 +119,7 @@ export const Footer = () => {
         {/* Bottom */}
         <div className="mt-14 flex flex-col gap-4 border-t border-border/60 pt-7 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-center text-xs text-muted-foreground sm:text-left">
-            &copy; {new Date().getFullYear()} Skill Serve. All rights reserved.
+            &copy; {new Date().getFullYear()} Skill Serve. {t('footer_rights')}
           </p>
 
           <p
