@@ -36,14 +36,14 @@ export const EmergencyServices = () => {
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3 text-xs text-muted-foreground sm:text-sm">
               <span className="inline-flex items-center gap-1.5">
                 <ShieldCheck className="h-4 w-4 text-success" />
-                Verified professionals
+                {t('verified_professionals_short')}
               </span>
 
               <span className="hidden h-1 w-1 rounded-full bg-border sm:block" />
 
               <span className="inline-flex items-center gap-1.5">
                 <PhoneCall className="h-4 w-4 text-emergency" />
-                Fast response
+                {t('fast_response')}
               </span>
             </div>
             <div className="mt-8 w-full">
