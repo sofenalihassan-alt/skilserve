@@ -38,8 +38,7 @@ const Index = () => {
             </h2>
 
             <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-muted-foreground sm:text-base">
-              Find trusted professionals with confidence through a platform built
-              around verification, privacy, and fast connections.
+              {t("why_skill_serve_desc")}
             </p>
           </div>
 
