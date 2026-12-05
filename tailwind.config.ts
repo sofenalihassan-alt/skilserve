@@ -14,7 +14,7 @@ export default {
     },
     extend: {
       fontFamily: {
-        urdu: ['Noto Naskh Arabic', 'serif'],
+        urdu: ['Noto Nastaliq Urdu', 'serif'],
         heading: ['Outfit', 'ui-sans-serif', 'system-ui', 'sans-serif'],
         sans: ['Figtree', 'ui-sans-serif', 'system-ui', 'sans-serif'],
       },
