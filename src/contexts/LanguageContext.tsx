@@ -532,6 +532,7 @@ const translations: Record<string, Record<Language, string>> = {
   'disputes_resolution': { en: "Resolution (visible to parties)", ur: "حل (متعلقہ فریقین کو دکھایا جائے گا)" },
   'common_cancel2': { en: "Cancel", ur: "منسوخ کریں" },
   'common_save2': { en: "Save", ur: "محفوظ کریں" },
+  'admin_label': { en: 'Admin', ur: 'ایڈمن' },
   'error': { en: 'Error', ur: 'خرابی' },
 };
 
