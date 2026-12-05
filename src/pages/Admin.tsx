@@ -168,10 +168,46 @@ const ProvidersTab = () => {
 
   const fetchProviders = async () => {
     setLoading(true);
-    const { data } = await supabase.from('service_providers')
-      .select('id, user_id, business_name, category, specialization, hourly_rate, bio, years_experience, insurance_verified, is_active, is_approved, verification_status, availability_24_7, created_at, updated_at, profiles!service_providers_user_id_fkey(full_name, phone, avatar_url)')
+
+    // service_providers.user_id references auth.users, not profiles.
+    // Fetch profiles separately through their shared user ID to avoid
+    // requesting a PostgREST relationship that does not exist.
+    const { data: providerData, error: providersError } = await supabase
+      .from('service_providers')
+      .select('id, user_id, business_name, category, specialization, hourly_rate, bio, years_experience, insurance_verified, is_active, is_approved, verification_status, availability_24_7, created_at, updated_at')
       .order('created_at', { ascending: false });
-    setProviders(data || []);
+
+    if (providersError) {
+      console.error('Failed to load service providers:', providersError);
+      toast({
+        title: "Unable to load providers",
+        description: providersError.message,
+        variant: "destructive",
+      });
+      setProviders([]);
+      setLoading(false);
+      return;
+    }
+
+    const userIds = [...new Set((providerData || []).map((provider) => provider.user_id))];
+    const { data: profileData, error: profilesError } = userIds.length
+      ? await supabase.from('profiles').select('id, full_name, phone, avatar_url').in('id', userIds)
+      : { data: [], error: null };
+
+    if (profilesError) {
+      console.error('Failed to load provider profiles:', profilesError);
+      toast({
+        title: "Provider profiles could not be loaded",
+        description: profilesError.message,
+        variant: "destructive",
+      });
+    }
+
+    const profilesById = new Map((profileData || []).map((profile) => [profile.id, profile]));
+    setProviders((providerData || []).map((provider) => ({
+      ...provider,
+      profiles: profilesById.get(provider.user_id) || null,
+    })));
     setLoading(false);
   };
 
