@@ -14,6 +14,7 @@ import { toast } from "@/hooks/use-toast";
 import { Briefcase } from "lucide-react";
 import { providerSchema, getSafeErrorMessage } from "@/lib/validation";
 import Seo from "@/components/Seo";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 interface ExistingProvider {
   id: string;
@@ -28,6 +29,7 @@ interface ExistingProvider {
 }
 
 const ProviderRegistration = () => {
+  const { t } = useLanguage();
   const [loading, setLoading] = useState(false);
   const [fetching, setFetching] = useState(true);
   const [availability247, setAvailability247] = useState(false);
@@ -173,24 +175,24 @@ const ProviderRegistration = () => {
 
           <form onSubmit={handleSubmit} className="space-y-6">
             <div className="space-y-2">
-              <Label htmlFor="businessName">Business Name *</Label>
+              <Label htmlFor="businessName"{t('registration_business')}/Label>
               <Input id="businessName" value={formValues.businessName} onChange={(e) => setFormValues({ ...formValues, businessName: e.target.value })} placeholder="Your business or professional name" required aria-invalid={!!fieldErrors.businessName} aria-describedby={fieldErrors.businessName ? "businessName-error" : undefined} />
               {fieldErrors.businessName && <p id="businessName-error" role="alert" className="text-sm text-destructive">{fieldErrors.businessName}</p>}
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="category">Service Category *</Label>
+              <Label htmlFor="category"{t('registration_category')}/Label>
               <Select value={category} onValueChange={(value) => { setCategory(value); setCategoryError(""); }}>
                 <SelectTrigger id="category" aria-required="true" aria-invalid={!!categoryError} aria-describedby={categoryError ? "category-error" : undefined}><SelectValue placeholder="Select a category" /></SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="plumbing">Plumbing</SelectItem>
-                  <SelectItem value="electrical">Electrical</SelectItem>
-                  <SelectItem value="carpentry">Carpentry</SelectItem>
-                  <SelectItem value="painting">Painting</SelectItem>
-                  <SelectItem value="hvac">HVAC</SelectItem>
-                  <SelectItem value="cleaning">Cleaning</SelectItem>
-                  <SelectItem value="landscaping">Landscaping</SelectItem>
-                  <SelectItem value="handyman">Handyman</SelectItem>
+                  <SelectItem value="plumbing"{t('registration_plumbing')}/SelectItem>
+                  <SelectItem value="electrical"{t('registration_electrical')}/SelectItem>
+                  <SelectItem value="carpentry"{t('registration_carpentry')}/SelectItem>
+                  <SelectItem value="painting"{t('registration_painting')}/SelectItem>
+                  <SelectItem value="hvac"{t('registration_hvac')}/SelectItem>
+                  <SelectItem value="cleaning"{t('registration_cleaning')}/SelectItem>
+                  <SelectItem value="landscaping"{t('registration_landscaping')}/SelectItem>
+                  <SelectItem value="handyman"{t('registration_handyman')}/SelectItem>
                 </SelectContent>
               </Select>
               {categoryError && <p id="category-error" role="alert" className="text-sm text-destructive">{categoryError}</p>}
@@ -198,19 +200,19 @@ const ProviderRegistration = () => {
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="space-y-2">
-                <Label htmlFor="hourlyRate">Hourly Rate (PKR) *</Label>
+                <Label htmlFor="hourlyRate"{t('registration_rate')}/Label>
                 <Input id="hourlyRate" value={formValues.hourlyRate} onChange={(e) => setFormValues({ ...formValues, hourlyRate: e.target.value })} type="number" min="0" step="0.01" placeholder="1000" required aria-invalid={!!fieldErrors.hourlyRate} aria-describedby={fieldErrors.hourlyRate ? "hourlyRate-error" : undefined} />
                 {fieldErrors.hourlyRate && <p id="hourlyRate-error" role="alert" className="text-sm text-destructive">{fieldErrors.hourlyRate}</p>}
               </div>
               <div className="space-y-2">
-                <Label htmlFor="yearsExperience">Years of Experience</Label>
+                <Label htmlFor="yearsExperience"{t('registration_years')}/Label>
                 <Input id="yearsExperience" value={formValues.yearsExperience} onChange={(e) => setFormValues({ ...formValues, yearsExperience: e.target.value })} type="number" min="0" placeholder="5" aria-invalid={!!fieldErrors.yearsExperience} aria-describedby={fieldErrors.yearsExperience ? "yearsExperience-error" : undefined} />
                 {fieldErrors.yearsExperience && <p id="yearsExperience-error" role="alert" className="text-sm text-destructive">{fieldErrors.yearsExperience}</p>}
               </div>
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="specialization">Specialization</Label>
+              <Label htmlFor="specialization"{t('registration_specialization')}/Label>
               <Input id="specialization" value={formValues.specialization} onChange={(e) => setFormValues({ ...formValues, specialization: e.target.value })} placeholder="e.g., Residential Plumbing, Emergency Services" aria-invalid={!!fieldErrors.specialization} aria-describedby={fieldErrors.specialization ? "specialization-error" : undefined} />
               {fieldErrors.specialization && <p id="specialization-error" role="alert" className="text-sm text-destructive">{fieldErrors.specialization}</p>}
             </div>
@@ -222,13 +224,13 @@ const ProviderRegistration = () => {
             <div className="flex items-center space-x-3 p-4 rounded-lg border border-primary/20 bg-primary/5">
               <Checkbox id="availability247" checked={availability247} onCheckedChange={(checked) => setAvailability247(checked === true)} />
               <div>
-                <Label htmlFor="availability247" className="font-semibold cursor-pointer">Available 24/7 for Emergency Services</Label>
-                <p className="text-xs text-muted-foreground">Check this if you are available round the clock for emergency calls</p>
+                <Label htmlFor="availability247" className="font-semibold cursor-pointer"{t('registration_247')}/Label>
+                <p className="text-xs text-muted-foreground"{t('registration_247_desc')}/p>
               </div>
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="bio">Bio *</Label>
+              <Label htmlFor="bio"{t('registration_bio')}/Label>
               <Textarea id="bio" value={formValues.bio} onChange={(e) => setFormValues({ ...formValues, bio: e.target.value })} placeholder="Tell potential clients about your experience..." className="min-h-[120px]" required aria-invalid={!!fieldErrors.bio} aria-describedby={fieldErrors.bio ? "bio-error" : undefined} />
               {fieldErrors.bio && <p id="bio-error" role="alert" className="text-sm text-destructive">{fieldErrors.bio}</p>}
             </div>
