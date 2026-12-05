@@ -27,6 +27,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 
 // ─── Dashboard Tab ───
 const DashboardTab = () => {
+  const { t } = useLanguage();
   const [stats, setStats] = useState({ users: 0, providers: 0, pendingProviders: 0, bookings: 0, revenue: 0 });
   const [bookingCounts, setBookingCounts] = useState<Record<string, number>>({});
 
@@ -103,6 +104,7 @@ const DashboardTab = () => {
 
 // ─── Users Tab ───
 const UsersTab = () => {
+  const { t } = useLanguage();
   const [users, setUsers] = useState<any[]>([]);
   const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(true);
@@ -161,6 +163,7 @@ const UsersTab = () => {
 
 // ─── Providers Tab ───
 const ProvidersTab = () => {
+  const { t } = useLanguage();
   const [providers, setProviders] = useState<any[]>([]);
   const [filter, setFilter] = useState("all");
   const [loading, setLoading] = useState(true);
@@ -314,6 +317,7 @@ const ProvidersTab = () => {
 
 // ─── Bookings Tab ───
 const BookingsTab = () => {
+  const { t } = useLanguage();
   const [bookings, setBookings] = useState<any[]>([]);
   const [statusFilter, setStatusFilter] = useState("all");
   const [loading, setLoading] = useState(true);
@@ -397,6 +401,7 @@ const BookingsTab = () => {
 
 // ─── Content Tab (Testimonials + Feedback) ───
 const ContentTab = () => {
+  const { t } = useLanguage();
   const [testimonials, setTestimonials] = useState<any[]>([]);
   const [feedback, setFeedback] = useState<any[]>([]);
   const [editItem, setEditItem] = useState<any>(null);
@@ -532,6 +537,7 @@ const ContentTab = () => {
 
 // ─── Settings Tab ───
 const SettingsTab = () => {
+  const { t } = useLanguage();
   const { user } = useAuth();
   const [newEmail, setNewEmail] = useState('');
   const [newPassword, setNewPassword] = useState('');
