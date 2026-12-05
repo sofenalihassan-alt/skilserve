@@ -648,7 +648,7 @@ const SettingsTab = () => {
             <Label>Confirm Password</Label>
             <Input value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} type="password" placeholder="••••••••" />
           </div>
-          <Button onClick={handleUpdatePassword} disabled={updating || !newPassword} size="sm">Update Password</Button>
+          <Button onClick={handleUpdatePassword} disabled={updating || !newPassword} size="sm">{t('admin_update_password')}</Button>
         </CardContent>
       </Card>
     </div>
@@ -676,15 +676,15 @@ const Admin = () => {
         <Tabs defaultValue="dashboard" className="space-y-6">
           <div className="overflow-x-auto -mx-4 px-4 md:mx-0 md:px-0">
             <TabsList className="inline-flex md:flex md:flex-wrap h-auto gap-1 w-max md:w-full">
-              <TabsTrigger value="dashboard" className="gap-1 whitespace-nowrap"><LayoutDashboard className="h-4 w-4" /> Dashboard</TabsTrigger>
-              <TabsTrigger value="analytics" className="gap-1 whitespace-nowrap"><TrendingUp className="h-4 w-4" /> Analytics</TabsTrigger>
-              <TabsTrigger value="users" className="gap-1 whitespace-nowrap"><Users className="h-4 w-4" /> Users</TabsTrigger>
-              <TabsTrigger value="providers" className="gap-1 whitespace-nowrap"><Briefcase className="h-4 w-4" /> Providers</TabsTrigger>
-              <TabsTrigger value="verification" className="gap-1 whitespace-nowrap"><ShieldCheck className="h-4 w-4" /> Verification</TabsTrigger>
-              <TabsTrigger value="disputes" className="gap-1 whitespace-nowrap"><Gavel className="h-4 w-4" /> Disputes</TabsTrigger>
-              <TabsTrigger value="bookings" className="gap-1 whitespace-nowrap"><CalendarDays className="h-4 w-4" /> Bookings</TabsTrigger>
-              <TabsTrigger value="content" className="gap-1 whitespace-nowrap"><Star className="h-4 w-4" /> Content</TabsTrigger>
-              <TabsTrigger value="settings" className="gap-1 whitespace-nowrap"><Settings className="h-4 w-4" /> Settings</TabsTrigger>
+              <TabsTrigger value="dashboard" className="gap-1 whitespace-nowrap"><LayoutDashboard className="h-4 w-4" /> {t('admin_dashboard')}</TabsTrigger>
+              <TabsTrigger value="analytics" className="gap-1 whitespace-nowrap"><TrendingUp className="h-4 w-4" /> {t('admin_analytics')}</TabsTrigger>
+              <TabsTrigger value="users" className="gap-1 whitespace-nowrap"><Users className="h-4 w-4" /> {t('admin_users')}</TabsTrigger>
+              <TabsTrigger value="providers" className="gap-1 whitespace-nowrap"><Briefcase className="h-4 w-4" /> {t('admin_providers')}</TabsTrigger>
+              <TabsTrigger value="verification" className="gap-1 whitespace-nowrap"><ShieldCheck className="h-4 w-4" /> {t('admin_verification')}</TabsTrigger>
+              <TabsTrigger value="disputes" className="gap-1 whitespace-nowrap"><Gavel className="h-4 w-4" /> {t('admin_disputes')}</TabsTrigger>
+              <TabsTrigger value="bookings" className="gap-1 whitespace-nowrap"><CalendarDays className="h-4 w-4" /> {t('admin_bookings')}</TabsTrigger>
+              <TabsTrigger value="content" className="gap-1 whitespace-nowrap"><Star className="h-4 w-4" /> {t('admin_tab_content')}</TabsTrigger>
+              <TabsTrigger value="settings" className="gap-1 whitespace-nowrap"><Settings className="h-4 w-4" /> {t('admin_tab_settings')}</TabsTrigger>
             </TabsList>
           </div>
 
