@@ -384,4 +384,23 @@
   .mobile-bottom-safe {
     padding-bottom: env(safe-area-inset-bottom);
   }
+
+  .urdu-content {
+    font-family: 'Noto Nastaliq Urdu', serif;
+    line-height: 2.15;
+  }
+
+  .urdu-content :is(h1, h2, h3, h4) {
+    line-height: 1.9;
+    letter-spacing: 0;
+  }
+
+  .urdu-content :is(button, input, textarea, select) {
+    font-family: 'Noto Nastaliq Urdu', serif;
+    line-height: 1.9;
+  }
+
+  [dir='rtl'] {
+    text-align: start;
+  }
 }
