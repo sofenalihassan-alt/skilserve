@@ -119,7 +119,7 @@ const Emergency = () => {
                     )}
                     <div className="flex items-center gap-4 text-sm">
                       <span className="flex items-center gap-1"><MapPin className="h-3 w-3" />{t('emergency_nearby')}</span>
-                      {provider.years_experience && <span>{provider.years_experience} years exp</span>}
+                      {provider.years_experience && <span>{provider.years_experience} {t('emergency_years')}</span>}
                     </div>
                     <div className="pt-2">
                       <p className="text-sm text-muted-foreground mb-2">PKR {provider.hourly_rate}/hour</p>
