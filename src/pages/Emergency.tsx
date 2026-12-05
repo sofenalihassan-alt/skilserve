@@ -78,7 +78,7 @@ const Emergency = () => {
         <div className="container mx-auto max-w-6xl">
           <div className="flex items-center justify-center gap-3 mb-8">
             <AlertCircle className="h-8 w-8 text-emergency" />
-            <h1 className="text-3xl md:text-4xl font-bold text-center"{t('emergency_heading')}/h1>
+            <h1 className="text-3xl md:text-4xl font-bold text-center">{t('emergency_heading')}</h1>
           </div>
           <Card className="p-6 mb-12 bg-emergency/5 border-emergency/20">
             <p className="text-center text-lg">
@@ -88,12 +88,12 @@ const Emergency = () => {
           </Card>
 
           {loading ? (
-            <div className="text-center py-12"><p className="text-muted-foreground"{t('emergency_loading')}/p></div>
+            <div className="text-center py-12"><p className="text-muted-foreground">{t('emergency_loading')}</p></div>
           ) : providers.length === 0 ? (
             <Card className="p-12 text-center">
               <AlertCircle className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
-              <h2 className="text-xl font-bold mb-2"{t('emergency_empty')}/h2>
-              <p className="text-muted-foreground"{t('emergency_empty_desc')}/p>
+              <h2 className="text-xl font-bold mb-2">{t('emergency_empty')}</h2>
+              <p className="text-muted-foreground">{t('emergency_empty_desc')}</p>
             </Card>
           ) : (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -119,7 +119,7 @@ const Emergency = () => {
                       <p className="text-sm text-muted-foreground">{provider.specialization}</p>
                     )}
                     <div className="flex items-center gap-4 text-sm">
-                      <span className="flex items-center gap-1"><MapPin className="h-3 w-3" /{t('emergency_nearby')}/span>
+                      <span className="flex items-center gap-1"><MapPin className="h-3 w-3" />{t('emergency_nearby')}</span>
                       {provider.years_experience && <span>{provider.years_experience} years exp</span>}
                     </div>
                     <div className="pt-2">
