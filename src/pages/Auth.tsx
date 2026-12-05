@@ -241,7 +241,7 @@ const Auth = () => {
             </TabsList>
 
             <div className="mb-6">
-              <Label className="mb-2 block"{t('auth_account_type')}/Label>
+              <Label className="mb-2 block">{t('auth_account_type')}</Label>
               <div className="grid grid-cols-2 gap-2" role="group" aria-label="Account type">
                 <Button
                   type="button"
@@ -270,7 +270,7 @@ const Auth = () => {
               <form onSubmit={handleLogin} className="space-y-4" noValidate>
                 {validationMessage && <p id="login-validation-error" role="alert" className="rounded-md border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive">{validationMessage}</p>}
                 <div className="space-y-2">
-                  <Label htmlFor="login-email"{t('auth_email')}/Label>
+                  <Label htmlFor="login-email">{t('auth_email')}</Label>
                   <Input 
                     id="login-email" 
                     name="email"
@@ -282,7 +282,7 @@ const Auth = () => {
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="login-password"{t('auth_password')}/Label>
+                  <Label htmlFor="login-password">{t('auth_password')}</Label>
                   <Input 
                     id="login-password" 
                     name="password"
@@ -313,7 +313,7 @@ const Auth = () => {
                     <span className="w-full border-t" />
                   </div>
                   <div className="relative flex justify-center text-xs uppercase">
-                    <span className="bg-card px-2 text-muted-foreground"{t('auth_or_continue')}/span>
+                    <span className="bg-card px-2 text-muted-foreground">{t('auth_or_continue')}</span>
                   </div>
                 </div>
 
@@ -339,7 +339,7 @@ const Auth = () => {
               <form onSubmit={handleSignup} className="space-y-4" noValidate>
                 {validationMessage && <p id="signup-validation-error" role="alert" className="rounded-md border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive">{validationMessage}</p>}
                 <div className="space-y-2">
-                  <Label htmlFor="signup-name"{t('auth_full_name')}/Label>
+                  <Label htmlFor="signup-name">{t('auth_full_name')}</Label>
                   <Input 
                     id="signup-name" 
                     name="fullName"
@@ -351,7 +351,7 @@ const Auth = () => {
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="signup-email"{t('auth_email')}/Label>
+                  <Label htmlFor="signup-email">{t('auth_email')}</Label>
                   <Input 
                     id="signup-email" 
                     name="email"
@@ -363,7 +363,7 @@ const Auth = () => {
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="signup-phone"{t('auth_phone_optional')}/Label>
+                  <Label htmlFor="signup-phone">{t('auth_phone_optional')}</Label>
                   <Input 
                     id="signup-phone" 
                     name="phone"
@@ -374,7 +374,7 @@ const Auth = () => {
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="signup-password"{t('auth_password')}/Label>
+                  <Label htmlFor="signup-password">{t('auth_password')}</Label>
                   <Input 
                     id="signup-password" 
                     name="password"
