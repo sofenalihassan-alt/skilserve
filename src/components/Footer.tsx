@@ -85,28 +85,28 @@ export const Footer = () => {
                 to="/"
                 className="transition-colors hover:text-primary"
               >
-                Home
+                {t('footer_home')}
               </Link>
 
               <Link
                 to="/contact"
                 className="transition-colors hover:text-primary"
               >
-                Contact Us
+                {t('footer_contact')}
               </Link>
 
               <Link
                 to="/terms"
                 className="transition-colors hover:text-primary"
               >
-                Terms of Service
+                {t('footer_terms')}
               </Link>
 
               <Link
                 to="/privacy"
                 className="transition-colors hover:text-primary"
               >
-                Privacy Policy
+                {t('footer_privacy')}
               </Link>
             </div>
           </div>
