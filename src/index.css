@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Gulzar&family=Noto+Nastaliq+Urdu:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -205,7 +205,7 @@
     background: hsl(var(--background));
 
     font-family:
-      Inter,
+      Figtree,
       system-ui,
       -apple-system,
       BlinkMacSystemFont,
@@ -386,21 +386,38 @@
   }
 
   .urdu-content {
-    font-family: 'Noto Nastaliq Urdu', serif;
-    line-height: 2.15;
+    font-family: "Noto Nastaliq Urdu", serif;
+    font-size: 1rem;
+    line-height: 2.2;
   }
 
-  .urdu-content :is(h1, h2, h3, h4) {
-    line-height: 1.9;
+  .urdu-content :is(h1, h2, h3, h4, h5, h6) {
+    font-family: "Gulzar", "Noto Nastaliq Urdu", serif;
+    font-weight: 400;
+    line-height: 2;
     letter-spacing: 0;
+    overflow-wrap: anywhere;
   }
 
   .urdu-content :is(button, input, textarea, select) {
-    font-family: 'Noto Nastaliq Urdu', serif;
-    line-height: 1.9;
+    font-family: "Noto Nastaliq Urdu", serif;
+    line-height: 2;
+    min-height: 2.75rem;
   }
 
-  [dir='rtl'] {
-    text-align: start;
+  .urdu-content :is(input, textarea, select) {
+    padding-block: 0.65rem;
   }
-}
+
+  [dir='rtl'] { text-align: start; }
+
+  @media (max-width: 639px) {
+    .urdu-content { line-height: 2.3; }
+    .urdu-content :is(h1, h2, h3, h4, h5, h6) { line-height: 2.15; }
+    .urdu-content :is(button, input, textarea, select) { line-height: 2.1; min-height: 3rem; }
+  }
+
+  @media (min-width: 640px) {
+    .urdu-content { line-height: 2.15; }
+    .urdu-content :is(h1, h2, h3, h4, h5, h6) { line-height: 1.95; }
+  }
