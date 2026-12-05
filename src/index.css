@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Gulzar&family=Noto+Nastaliq+Urdu:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -205,7 +205,7 @@
     background: hsl(var(--background));
 
     font-family:
-      Inter,
+      Figtree,
       system-ui,
       -apple-system,
       BlinkMacSystemFont,
@@ -384,4 +384,99 @@
   .mobile-bottom-safe {
     padding-bottom: env(safe-area-inset-bottom);
   }
+
+  .urdu-content {
+    font-family: "Noto Nastaliq Urdu", serif;
+    font-size: 1rem;
+    line-height: 2.2;
+  }
+
+  .urdu-content :is(h1, h2, h3, h4, h5, h6) {
+    font-family: "Gulzar", "Noto Nastaliq Urdu", serif;
+    font-weight: 400;
+    line-height: 2;
+    letter-spacing: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .urdu-content :is(button, input, textarea, select) {
+    font-family: "Noto Nastaliq Urdu", serif;
+    line-height: 2;
+    min-height: 2.75rem;
+  }
+
+  .urdu-content :is(input, textarea, select) {
+    padding-block: 0.65rem;
+  }
+
+  [dir='rtl'] { text-align: start; }
+
+  @media (max-width: 639px) {
+    .urdu-content { line-height: 2.3; }
+    .urdu-content :is(h1, h2, h3, h4, h5, h6) { line-height: 2.15; }
+    .urdu-content :is(button, input, textarea, select) { line-height: 2.1; min-height: 3rem; }
+  }
+
+  @media (min-width: 640px) {
+    .urdu-content { line-height: 2.15; }
+    .urdu-content :is(h1, h2, h3, h4, h5, h6) { line-height: 1.95; }
+  }
+
+  /* Urdu-first layout refinements shared by every route */
+  .urdu-content :is(button, [role="button"], [role="tab"], a) {
+    min-height: 2.75rem;
+    padding-block: 0.35rem;
+    line-height: 1.9;
+    white-space: normal;
+  }
+
+  .urdu-content :is(label, legend) {
+    display: inline-block;
+    line-height: 2;
+    padding-block: 0.1rem;
+  }
+
+  .urdu-content :is(input, textarea, select) {
+    text-align: start;
+    min-width: 0;
+  }
+
+  /* Keep email addresses, phone numbers, URLs and passwords readable in LTR. */
+  [dir="rtl"] .urdu-content :is(input[type="email"], input[type="tel"], input[type="url"], input[type="password"]) {
+    direction: ltr;
+    text-align: left;
+    font-family: "Figtree", sans-serif;
+  }
+
+  .urdu-content :is(.grid, [class*="grid-cols"]) > * {
+    min-width: 0;
+  }
+
+  .urdu-content :is(h1, h2, h3) {
+    text-wrap: balance;
+    margin-block: 0.15em 0.35em;
+  }
+
+  [dir="rtl"] .lucide-arrow-left,
+  [dir="rtl"] .lucide-arrow-right,
+  [dir="rtl"] .lucide-chevron-left,
+  [dir="rtl"] .lucide-chevron-right {
+    transform: scaleX(-1);
+  }
+
+  @media (max-width: 639px) {
+    .urdu-content :is(button, [role="button"], [role="tab"]) {
+      min-height: 3.1rem;
+      padding-inline: 0.85rem;
+    }
+
+    .urdu-content :is(.card, [data-card]) {
+      min-width: 0;
+    }
+
+    .urdu-content :is(h1, h2) {
+      overflow-wrap: anywhere;
+    }
+  }
+
 }

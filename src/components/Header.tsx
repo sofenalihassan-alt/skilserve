@@ -121,11 +121,11 @@ export const Header = () => {
             )}
             {user && <NavButton icon={MessageSquareText} label={t('messages')} to="/messages" badge={unreadCount} />}
             {user && <NotificationCenter />}
-            {isAdmin && <NavButton icon={Shield} label="Admin" to="/admin" />}
+            {isAdmin && <NavButton icon={Shield} label={t("admin_label")} to="/admin" />}
             
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="outline" size="icon" aria-label="Change language"><Globe className="h-4 w-4" /></Button>
+                <Button variant="outline" size="icon" aria-label={language === "ur" ? "زبان تبدیل کریں" : "Change language"}><Globe className="h-4 w-4" /></Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent>
                 <DropdownMenuItem onClick={() => setLanguage("en")}>English</DropdownMenuItem>

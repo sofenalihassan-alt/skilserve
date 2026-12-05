@@ -13,6 +13,7 @@ import { toast } from "@/hooks/use-toast";
 import { loginSchema, signupSchema, getSafeErrorMessage } from "@/lib/validation";
 import { supabase } from "@/integrations/supabase/client";
 import Seo from "@/components/Seo";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 const safeNext = (value: string | null) =>
   value && value.startsWith("/") && !value.startsWith("//") ? value : "/";
@@ -25,6 +26,7 @@ const Auth = () => {
   const [validationField, setValidationField] = useState("");
   const navigate = useNavigate();
   const { signIn, signUp, user } = useAuth();
+  const { t } = useLanguage();
   const nextPath = safeNext(new URLSearchParams(window.location.search).get("next"));
   useEffect(() => {
     const ref = new URLSearchParams(window.location.search).get("ref");
@@ -220,10 +222,10 @@ const Auth = () => {
         <Card className="max-w-md mx-auto p-8">
           <div className="text-center mb-8">
             <h1 className="text-3xl font-bold mb-2">
-              {activeTab === "login" ? "Welcome Back" : "Create Account"}
+              {activeTab === "login" ? t('auth_welcome') : t('auth_create')}
             </h1>
             <p className="text-muted-foreground">
-              {activeTab === "login" ? "Login to continue" : "Sign up to get started"}
+              {activeTab === "login" ? t('auth_login_continue') : t('auth_signup_start')}
             </p>
           </div>
 
@@ -231,17 +233,17 @@ const Auth = () => {
             <TabsList className="grid w-full grid-cols-2 mb-8">
               <TabsTrigger value="login" className="flex items-center gap-2">
                 <LogIn className="h-4 w-4" />
-                Login
+                {t('auth_login')}
               </TabsTrigger>
               <TabsTrigger value="signup" className="flex items-center gap-2">
                 <UserPlus className="h-4 w-4" />
-                Sign Up
+                {t('auth_sign_up')}
               </TabsTrigger>
             </TabsList>
 
             <div className="mb-6">
-              <Label className="mb-2 block">Account Type</Label>
-              <div className="grid grid-cols-2 gap-2" role="group" aria-label="Account type">
+              <Label className="mb-2 block">{t('auth_account_type')}</Label>
+              <div className="grid grid-cols-2 gap-2" role="group" aria-label={t("auth_account_type_aria")}>
                 <Button
                   type="button"
                   variant={userType === "user" ? "default" : "outline"}
@@ -249,9 +251,7 @@ const Auth = () => {
                   aria-pressed={userType === "user"}
                   className="flex items-center gap-2"
                 >
-                  <User className="h-4 w-4" />
-                  User
-                </Button>
+                  <User className="h-4 w-4" /> {t('auth_user')} </Button>
                 <Button
                   type="button"
                   variant={userType === "provider" ? "default" : "outline"}
@@ -259,9 +259,7 @@ const Auth = () => {
                   aria-pressed={userType === "provider"}
                   className="flex items-center gap-2"
                 >
-                  <Briefcase className="h-4 w-4" />
-                  Provider
-                </Button>
+                  <Briefcase className="h-4 w-4" /> {t('auth_provider')} </Button>
               </div>
             </div>
 
@@ -269,24 +267,24 @@ const Auth = () => {
               <form onSubmit={handleLogin} className="space-y-4" noValidate>
                 {validationMessage && <p id="login-validation-error" role="alert" className="rounded-md border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive">{validationMessage}</p>}
                 <div className="space-y-2">
-                  <Label htmlFor="login-email">Email</Label>
+                  <Label htmlFor="login-email">{t('auth_email')}</Label>
                   <Input 
                     id="login-email" 
                     name="email"
                     type="email" 
-                    placeholder="Enter your email"
+                    placeholder={t('auth_enter_email')}
                     required
                     aria-invalid={validationField === "email"}
                     aria-describedby={validationField === "email" ? "login-validation-error" : undefined}
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="login-password">Password</Label>
+                  <Label htmlFor="login-password">{t('auth_password')}</Label>
                   <Input 
                     id="login-password" 
                     name="password"
                     type="password" 
-                    placeholder="Enter your password"
+                    placeholder={t('auth_enter_password')}
                     required
                     aria-invalid={validationField === "password"}
                     aria-describedby={validationField === "password" ? "login-validation-error" : undefined}
@@ -300,11 +298,11 @@ const Auth = () => {
                     onClick={handleForgotPassword}
                     disabled={loading}
                   >
-                    Forgot Password?
+                    {t('auth_forgot')}
                   </Button>
                 </div>
                 <Button type="submit" className="w-full" disabled={loading}>
-                  {loading ? "Logging in..." : "Login"}
+                  {loading ? t('auth_logging') : t('auth_login')}
                 </Button>
 
                 <div className="relative my-4">
@@ -312,7 +310,7 @@ const Auth = () => {
                     <span className="w-full border-t" />
                   </div>
                   <div className="relative flex justify-center text-xs uppercase">
-                    <span className="bg-card px-2 text-muted-foreground">Or continue with</span>
+                    <span className="bg-card px-2 text-muted-foreground">{t('auth_or_continue')}</span>
                   </div>
                 </div>
 
@@ -329,7 +327,7 @@ const Auth = () => {
                     <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
                     <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
                   </svg>
-                  Sign in with Google
+                  {t('auth_google')}
                 </Button>
               </form>
             </TabsContent>
@@ -338,54 +336,54 @@ const Auth = () => {
               <form onSubmit={handleSignup} className="space-y-4" noValidate>
                 {validationMessage && <p id="signup-validation-error" role="alert" className="rounded-md border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive">{validationMessage}</p>}
                 <div className="space-y-2">
-                  <Label htmlFor="signup-name">Full Name</Label>
+                  <Label htmlFor="signup-name">{t('auth_full_name')}</Label>
                   <Input 
                     id="signup-name" 
                     name="fullName"
                     type="text" 
-                    placeholder="Enter your full name"
+                    placeholder={t('auth_enter_name')}
                     required
                     aria-invalid={validationField === "fullName"}
                     aria-describedby={validationField === "fullName" ? "signup-validation-error" : undefined}
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="signup-email">Email</Label>
+                  <Label htmlFor="signup-email">{t('auth_email')}</Label>
                   <Input 
                     id="signup-email" 
                     name="email"
                     type="email" 
-                    placeholder="Enter your email"
+                    placeholder={t('auth_enter_email')}
                     required
                     aria-invalid={validationField === "email"}
                     aria-describedby={validationField === "email" ? "signup-validation-error" : undefined}
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="signup-phone">Phone (Optional)</Label>
+                  <Label htmlFor="signup-phone">{t('auth_phone_optional')}</Label>
                   <Input 
                     id="signup-phone" 
                     name="phone"
                     type="tel" 
-                    placeholder="Enter your phone number"
+                    placeholder={t('auth_phone_placeholder')}
                     aria-invalid={validationField === "phone"}
                     aria-describedby={validationField === "phone" ? "signup-validation-error" : undefined}
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="signup-password">Password</Label>
+                  <Label htmlFor="signup-password">{t('auth_password')}</Label>
                   <Input 
                     id="signup-password" 
                     name="password"
                     type="password" 
-                    placeholder="Create a password"
+                    placeholder={t('auth_create_password')}
                     required
                     aria-invalid={validationField === "password"}
                     aria-describedby={validationField === "password" ? "signup-validation-error" : undefined}
                   />
                 </div>
                 <Button type="submit" className="w-full" disabled={loading}>
-                  {loading ? "Creating account..." : "Sign Up"}
+                  {loading ? t('auth_signup_loading') : t('auth_sign_up')}
                 </Button>
               </form>
             </TabsContent>

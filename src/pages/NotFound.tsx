@@ -2,8 +2,10 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { AlertTriangle, ArrowLeft, Home } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useEffect } from "react";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 const NotFound = () => {
+  const { t } = useLanguage();
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -22,7 +24,7 @@ const NotFound = () => {
         </div>
 
         <p className="mb-2 text-sm font-semibold uppercase tracking-wider text-primary">
-          Page not found
+          {t('not_found_label')}
         </p>
 
         <h1 className="text-7xl font-bold tracking-tight sm:text-8xl">
@@ -30,7 +32,7 @@ const NotFound = () => {
         </h1>
 
         <p className="mx-auto mt-4 max-w-md text-base leading-7 text-muted-foreground sm:text-lg">
-          The page you're looking for doesn't exist or may have been moved.
+          {t('not_found_desc')}
         </p>
 
         <p className="mt-3 truncate rounded-lg bg-muted/50 px-3 py-2 text-xs text-muted-foreground">
@@ -44,7 +46,7 @@ const NotFound = () => {
             className="gap-2"
           >
             <Home className="h-4 w-4" />
-            Return Home
+            {t('not_found_home')}
           </Button>
 
           <Button
@@ -54,7 +56,7 @@ const NotFound = () => {
             className="gap-2"
           >
             <ArrowLeft className="h-4 w-4" />
-            Go Back
+            {t('not_found_back')}
           </Button>
         </div>
       </div>

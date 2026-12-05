@@ -10,6 +10,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/hooks/use-toast";
 import { z } from "zod";
 import Seo from "@/components/Seo";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 const resetSchema = z.object({
   password: z.string().min(8, "Password must be at least 8 characters"),
@@ -20,6 +21,7 @@ const resetSchema = z.object({
 });
 
 const ResetPassword = () => {
+  const { t } = useLanguage();
   const [loading, setLoading] = useState(false);
   const [recovered, setRecovered] = useState(false);
   const [expired, setExpired] = useState(false);
@@ -105,8 +107,8 @@ const ResetPassword = () => {
         <div className="container mx-auto px-4 py-16">
           <Card className="max-w-md mx-auto p-8 text-center">
             <CheckCircle className="h-16 w-16 text-emerald-500 mx-auto mb-4" strokeWidth={1.5} />
-            <h1 className="text-2xl font-bold mb-2">Password Updated!</h1>
-            <p className="text-muted-foreground">Redirecting you to login...</p>
+            <h1 className="text-2xl font-bold mb-2">{t('reset_updated')}</h1>
+            <p className="text-muted-foreground">{t('reset_redirect')}</p>
           </Card>
         </div>
       </div>
@@ -120,7 +122,7 @@ const ResetPassword = () => {
         <div className="container mx-auto px-4 py-16">
           <Card className="max-w-md mx-auto p-8 text-center">
             <AlertCircle className="h-16 w-16 text-destructive mx-auto mb-4" strokeWidth={1.5} />
-            <h1 className="text-2xl font-bold mb-2">Invalid or Expired Link</h1>
+            <h1 className="text-2xl font-bold mb-2">{t('reset_invalid')}</h1>
             <p className="text-muted-foreground mb-6">
               This password reset link is no longer valid. Please request a new one.
             </p>
@@ -140,7 +142,7 @@ const ResetPassword = () => {
         <div className="container mx-auto px-4 py-16">
           <Card className="max-w-md mx-auto p-8 text-center">
             <Lock className="h-12 w-12 text-muted-foreground mx-auto mb-4" strokeWidth={1.5} />
-            <p className="text-muted-foreground">Verifying your reset link...</p>
+            <p className="text-muted-foreground">{t('reset_verify')}</p>
           </Card>
         </div>
       </div>
@@ -155,17 +157,17 @@ const ResetPassword = () => {
         <Card className="max-w-md mx-auto p-8">
           <div className="text-center mb-8">
             <Lock className="h-12 w-12 text-primary mx-auto mb-4" strokeWidth={1.5} />
-            <h1 className="text-2xl font-bold mb-2">Set New Password</h1>
-            <p className="text-muted-foreground">Enter your new password below</p>
+            <h1 className="text-2xl font-bold mb-2">{t('reset_title')}</h1>
+            <p className="text-muted-foreground">{t('reset_desc')}</p>
           </div>
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="password">New Password</Label>
+              <Label htmlFor="password">{t('reset_new')}</Label>
               <Input id="password" name="password" type="password" placeholder="Min 8 characters" required aria-invalid={!!fieldErrors.password} aria-describedby={fieldErrors.password ? "password-error" : undefined} />
               {fieldErrors.password && <p id="password-error" role="alert" className="text-sm text-destructive">{fieldErrors.password}</p>}
             </div>
             <div className="space-y-2">
-              <Label htmlFor="confirmPassword">Confirm Password</Label>
+              <Label htmlFor="confirmPassword">{t('reset_confirm')}</Label>
               <Input id="confirmPassword" name="confirmPassword" type="password" placeholder="Re-enter password" required aria-invalid={!!fieldErrors.confirmPassword} aria-describedby={fieldErrors.confirmPassword ? "confirm-password-error" : undefined} />
               {fieldErrors.confirmPassword && <p id="confirm-password-error" role="alert" className="text-sm text-destructive">{fieldErrors.confirmPassword}</p>}
             </div>

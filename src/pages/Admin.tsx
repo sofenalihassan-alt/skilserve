@@ -22,10 +22,12 @@ import { format } from "date-fns";
 import { AdminVerificationTab, AdminDisputesTab } from "@/components/admin/AdminVerificationAndDisputes";
 import { AdminAnalyticsTab } from "@/components/admin/AdminAnalytics";
 import Seo from "@/components/Seo";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 
 // ─── Dashboard Tab ───
 const DashboardTab = () => {
+  const { t } = useLanguage();
   const [stats, setStats] = useState({ users: 0, providers: 0, pendingProviders: 0, bookings: 0, revenue: 0 });
   const [bookingCounts, setBookingCounts] = useState<Record<string, number>>({});
 
@@ -85,7 +87,7 @@ const DashboardTab = () => {
         ))}
       </div>
       <Card>
-        <CardHeader><CardTitle>Booking Status Breakdown</CardTitle></CardHeader>
+        <CardHeader><CardTitle>{t('admin_booking_breakdown')}</CardTitle></CardHeader>
         <CardContent>
           <div className="flex flex-wrap gap-3">
             {Object.entries(bookingCounts).map(([status, count]) => (
@@ -102,6 +104,7 @@ const DashboardTab = () => {
 
 // ─── Users Tab ───
 const UsersTab = () => {
+  const { t } = useLanguage();
   const [users, setUsers] = useState<any[]>([]);
   const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(true);
@@ -130,17 +133,17 @@ const UsersTab = () => {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Name</TableHead>
-                  <TableHead>Phone</TableHead>
-                  <TableHead>City</TableHead>
-                  <TableHead>Joined</TableHead>
+                  <TableHead>{t('admin_name')}</TableHead>
+                  <TableHead>{t('admin_phone')}</TableHead>
+                  <TableHead>{t('admin_city')}</TableHead>
+                  <TableHead>{t('admin_joined')}</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {loading ? (
-                  <TableRow><TableCell colSpan={4} className="text-center py-8">Loading...</TableCell></TableRow>
+                  <TableRow><TableCell colSpan={4} className="text-center py-8">{t('admin_loading')}</TableCell></TableRow>
                 ) : filtered.length === 0 ? (
-                  <TableRow><TableCell colSpan={4} className="text-center py-8">No users found</TableCell></TableRow>
+                  <TableRow><TableCell colSpan={4} className="text-center py-8">{t('admin_no_users')}</TableCell></TableRow>
                 ) : filtered.map((u) => (
                   <TableRow key={u.id}>
                     <TableCell className="font-medium">{u.full_name || '—'}</TableCell>
@@ -160,6 +163,7 @@ const UsersTab = () => {
 
 // ─── Providers Tab ───
 const ProvidersTab = () => {
+  const { t } = useLanguage();
   const [providers, setProviders] = useState<any[]>([]);
   const [filter, setFilter] = useState("all");
   const [loading, setLoading] = useState(true);
@@ -241,10 +245,10 @@ const ProvidersTab = () => {
       <Select value={filter} onValueChange={setFilter}>
         <SelectTrigger className="w-48"><SelectValue /></SelectTrigger>
         <SelectContent>
-          <SelectItem value="all">All Providers</SelectItem>
-          <SelectItem value="pending">Pending Approval</SelectItem>
-          <SelectItem value="approved">Approved & Active</SelectItem>
-          <SelectItem value="suspended">Suspended</SelectItem>
+          <SelectItem value="all">{t('admin_all_providers')}</SelectItem>
+          <SelectItem value="pending">{t('admin_pending_approval')}</SelectItem>
+          <SelectItem value="approved">{t('admin_approved')}</SelectItem>
+          <SelectItem value="suspended">{t('admin_suspended')}</SelectItem>
         </SelectContent>
       </Select>
       <Card>
@@ -253,19 +257,19 @@ const ProvidersTab = () => {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Business Name</TableHead>
-                  <TableHead>Owner</TableHead>
-                  <TableHead>Category</TableHead>
-                  <TableHead>Rate</TableHead>
-                  <TableHead>Status</TableHead>
-                  <TableHead>Actions</TableHead>
+                  <TableHead>{t('admin_business')}</TableHead>
+                  <TableHead>{t('admin_owner')}</TableHead>
+                  <TableHead>{t('admin_category')}</TableHead>
+                  <TableHead>{t('admin_rate')}</TableHead>
+                  <TableHead>{t('admin_status')}</TableHead>
+                  <TableHead>{t('admin_actions')}</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {loading ? (
-                  <TableRow><TableCell colSpan={6} className="text-center py-8">Loading...</TableCell></TableRow>
+                  <TableRow><TableCell colSpan={6} className="text-center py-8">{t('admin_loading')}</TableCell></TableRow>
                 ) : filtered.length === 0 ? (
-                  <TableRow><TableCell colSpan={6} className="text-center py-8">No providers found</TableCell></TableRow>
+                  <TableRow><TableCell colSpan={6} className="text-center py-8">{t('admin_no_providers')}</TableCell></TableRow>
                 ) : filtered.map((p) => (
                   <TableRow key={p.id}>
                     <TableCell className="font-medium">{p.business_name}</TableCell>
@@ -274,11 +278,11 @@ const ProvidersTab = () => {
                     <TableCell>₨{p.hourly_rate}/hr</TableCell>
                     <TableCell>
                       {!p.is_approved ? (
-                        <Badge variant="secondary" className="border border-warning/40 bg-warning/15 text-foreground">Pending</Badge>
+                        <Badge variant="secondary" className="border border-warning/40 bg-warning/15 text-foreground">{t('admin_pending')}</Badge>
                       ) : p.is_active ? (
-                        <Badge variant="secondary" className="bg-green-100 text-green-800">Active</Badge>
+                        <Badge variant="secondary" className="bg-green-100 text-green-800">{t('admin_active')}</Badge>
                       ) : (
-                        <Badge variant="destructive">Suspended</Badge>
+                        <Badge variant="destructive">{t('admin_suspended')}</Badge>
                       )}
                     </TableCell>
                     <TableCell>
@@ -313,6 +317,7 @@ const ProvidersTab = () => {
 
 // ─── Bookings Tab ───
 const BookingsTab = () => {
+  const { t } = useLanguage();
   const [bookings, setBookings] = useState<any[]>([]);
   const [statusFilter, setStatusFilter] = useState("all");
   const [loading, setLoading] = useState(true);
@@ -339,12 +344,12 @@ const BookingsTab = () => {
       <Select value={statusFilter} onValueChange={setStatusFilter}>
         <SelectTrigger className="w-48"><SelectValue /></SelectTrigger>
         <SelectContent>
-          <SelectItem value="all">All Statuses</SelectItem>
-          <SelectItem value="pending">Pending</SelectItem>
-          <SelectItem value="confirmed">Confirmed</SelectItem>
-          <SelectItem value="in_progress">In Progress</SelectItem>
-          <SelectItem value="completed">Completed</SelectItem>
-          <SelectItem value="cancelled">Cancelled</SelectItem>
+          <SelectItem value="all">{t('admin_all_status')}</SelectItem>
+          <SelectItem value="pending">{t('admin_pending')}</SelectItem>
+          <SelectItem value="confirmed">{t('admin_confirmed')}</SelectItem>
+          <SelectItem value="in_progress">{t('admin_progress')}</SelectItem>
+          <SelectItem value="completed">{t('admin_completed')}</SelectItem>
+          <SelectItem value="cancelled">{t('admin_cancelled')}</SelectItem>
         </SelectContent>
       </Select>
       <Card>
@@ -353,18 +358,18 @@ const BookingsTab = () => {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Service</TableHead>
-                  <TableHead>Date</TableHead>
-                  <TableHead>Amount</TableHead>
-                  <TableHead>Status</TableHead>
-                  <TableHead>Actions</TableHead>
+                  <TableHead>{t('admin_service')}</TableHead>
+                  <TableHead>{t('admin_date')}</TableHead>
+                  <TableHead>{t('admin_amount')}</TableHead>
+                  <TableHead>{t('admin_status')}</TableHead>
+                  <TableHead>{t('admin_actions')}</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {loading ? (
-                  <TableRow><TableCell colSpan={5} className="text-center py-8">Loading...</TableCell></TableRow>
+                  <TableRow><TableCell colSpan={5} className="text-center py-8">{t('admin_loading')}</TableCell></TableRow>
                 ) : filtered.length === 0 ? (
-                  <TableRow><TableCell colSpan={5} className="text-center py-8">No bookings found</TableCell></TableRow>
+                  <TableRow><TableCell colSpan={5} className="text-center py-8">{t('admin_no_bookings')}</TableCell></TableRow>
                 ) : filtered.map((b) => (
                   <TableRow key={b.id}>
                     <TableCell className="font-medium max-w-[200px] truncate">{b.service_description}</TableCell>
@@ -375,11 +380,11 @@ const BookingsTab = () => {
                       <Select onValueChange={(val) => handleStatusChange(b.id, val as "pending" | "confirmed" | "in_progress" | "completed" | "cancelled")}>
                         <SelectTrigger className="w-32 h-8"><SelectValue placeholder="Change" /></SelectTrigger>
                         <SelectContent>
-                          <SelectItem value="pending">Pending</SelectItem>
-                          <SelectItem value="confirmed">Confirmed</SelectItem>
-                          <SelectItem value="in_progress">In Progress</SelectItem>
-                          <SelectItem value="completed">Completed</SelectItem>
-                          <SelectItem value="cancelled">Cancelled</SelectItem>
+                          <SelectItem value="pending">{t('admin_pending')}</SelectItem>
+                          <SelectItem value="confirmed">{t('admin_confirmed')}</SelectItem>
+                          <SelectItem value="in_progress">{t('admin_progress')}</SelectItem>
+                          <SelectItem value="completed">{t('admin_completed')}</SelectItem>
+                          <SelectItem value="cancelled">{t('admin_cancelled')}</SelectItem>
                         </SelectContent>
                       </Select>
                     </TableCell>
@@ -396,6 +401,7 @@ const BookingsTab = () => {
 
 // ─── Content Tab (Testimonials + Feedback) ───
 const ContentTab = () => {
+  const { t } = useLanguage();
   const [testimonials, setTestimonials] = useState<any[]>([]);
   const [feedback, setFeedback] = useState<any[]>([]);
   const [editItem, setEditItem] = useState<any>(null);
@@ -448,21 +454,21 @@ const ContentTab = () => {
       <Card>
         <CardHeader className="flex flex-row items-center justify-between">
           <div>
-            <CardTitle>Testimonials</CardTitle>
-            <CardDescription>Manage customer testimonials shown on the homepage</CardDescription>
+            <CardTitle>{t('admin_testimonials')}</CardTitle>
+            <CardDescription>{t('admin_manage_testimonials')}</CardDescription>
           </div>
           <Dialog open={showAdd} onOpenChange={setShowAdd}>
             <DialogTrigger asChild>
               <Button size="sm"><Plus className="h-4 w-4 mr-1" /> Add</Button>
             </DialogTrigger>
             <DialogContent>
-              <DialogHeader><DialogTitle>Add Testimonial</DialogTitle></DialogHeader>
+              <DialogHeader><DialogTitle>{t('admin_add_testimonial')}</DialogTitle></DialogHeader>
               <div className="space-y-3">
-                <div><Label>Name</Label><Input value={newItem.name} onChange={(e) => setNewItem({ ...newItem, name: e.target.value })} /></div>
-                <div><Label>Role</Label><Input value={newItem.role} onChange={(e) => setNewItem({ ...newItem, role: e.target.value })} /></div>
-                <div><Label>Quote</Label><Textarea value={newItem.quote} onChange={(e) => setNewItem({ ...newItem, quote: e.target.value })} /></div>
-                <div><Label>Rating (1-5)</Label><Input type="number" min={1} max={5} value={newItem.rating} onChange={(e) => setNewItem({ ...newItem, rating: parseInt(e.target.value) || 5 })} /></div>
-                <Button onClick={handleAddTestimonial} className="w-full">Add Testimonial</Button>
+                <div><Label>{t('admin_name')}</Label><Input value={newItem.name} onChange={(e) => setNewItem({ ...newItem, name: e.target.value })} /></div>
+                <div><Label>{t('admin_role')}</Label><Input value={newItem.role} onChange={(e) => setNewItem({ ...newItem, role: e.target.value })} /></div>
+                <div><Label>{t('admin_quote')}</Label><Textarea value={newItem.quote} onChange={(e) => setNewItem({ ...newItem, quote: e.target.value })} /></div>
+                <div><Label>{t('admin_rating')}</Label><Input type="number" min={1} max={5} value={newItem.rating} onChange={(e) => setNewItem({ ...newItem, rating: parseInt(e.target.value) || 5 })} /></div>
+                <Button onClick={handleAddTestimonial} className="w-full">{t('admin_add_testimonial')}</Button>
               </div>
             </DialogContent>
           </Dialog>
@@ -489,14 +495,14 @@ const ContentTab = () => {
       {/* Edit Dialog */}
       <Dialog open={!!editItem} onOpenChange={() => setEditItem(null)}>
         <DialogContent>
-          <DialogHeader><DialogTitle>Edit Testimonial</DialogTitle></DialogHeader>
+          <DialogHeader><DialogTitle>{t('admin_edit_testimonial')}</DialogTitle></DialogHeader>
           {editItem && (
             <div className="space-y-3">
-              <div><Label>Name</Label><Input value={editItem.name} onChange={(e) => setEditItem({ ...editItem, name: e.target.value })} /></div>
-              <div><Label>Role</Label><Input value={editItem.role} onChange={(e) => setEditItem({ ...editItem, role: e.target.value })} /></div>
-              <div><Label>Quote</Label><Textarea value={editItem.quote} onChange={(e) => setEditItem({ ...editItem, quote: e.target.value })} /></div>
-              <div><Label>Rating (1-5)</Label><Input type="number" min={1} max={5} value={editItem.rating} onChange={(e) => setEditItem({ ...editItem, rating: parseInt(e.target.value) || 5 })} /></div>
-              <Button onClick={handleUpdateTestimonial} className="w-full">Save Changes</Button>
+              <div><Label>{t('admin_name')}</Label><Input value={editItem.name} onChange={(e) => setEditItem({ ...editItem, name: e.target.value })} /></div>
+              <div><Label>{t('admin_role')}</Label><Input value={editItem.role} onChange={(e) => setEditItem({ ...editItem, role: e.target.value })} /></div>
+              <div><Label>{t('admin_quote')}</Label><Textarea value={editItem.quote} onChange={(e) => setEditItem({ ...editItem, quote: e.target.value })} /></div>
+              <div><Label>{t('admin_rating')}</Label><Input type="number" min={1} max={5} value={editItem.rating} onChange={(e) => setEditItem({ ...editItem, rating: parseInt(e.target.value) || 5 })} /></div>
+              <Button onClick={handleUpdateTestimonial} className="w-full">{t('admin_save')}</Button>
             </div>
           )}
         </DialogContent>
@@ -505,13 +511,13 @@ const ContentTab = () => {
       {/* Feedback */}
       <Card>
         <CardHeader>
-          <CardTitle>Website Feedback</CardTitle>
-          <CardDescription>User-submitted feedback and ratings</CardDescription>
+          <CardTitle>{t('admin_feedback')}</CardTitle>
+          <CardDescription>{t('admin_feedback_desc')}</CardDescription>
         </CardHeader>
         <CardContent>
           <div className="space-y-3">
             {feedback.length === 0 ? (
-              <p className="text-muted-foreground text-center py-4">No feedback yet</p>
+              <p className="text-muted-foreground text-center py-4">{t('admin_no_feedback')}</p>
             ) : feedback.map((f) => (
               <div key={f.id} className="flex items-start justify-between p-3 border rounded-lg">
                 <div className="flex-1">
@@ -531,6 +537,7 @@ const ContentTab = () => {
 
 // ─── Settings Tab ───
 const SettingsTab = () => {
+  const { t } = useLanguage();
   const { user } = useAuth();
   const [newEmail, setNewEmail] = useState('');
   const [newPassword, setNewPassword] = useState('');
@@ -589,26 +596,26 @@ const SettingsTab = () => {
     <div className="space-y-6 max-w-lg">
       <Card>
         <CardHeader>
-          <CardTitle>Contact & Platform Settings</CardTitle>
-          <CardDescription>These settings are displayed on the Contact page and used across the platform.</CardDescription>
+          <CardTitle>{t('admin_settings_title')}</CardTitle>
+          <CardDescription>{t('admin_settings_desc')}</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="space-y-2">
-            <Label>Contact Phone</Label>
+            <Label>{t('admin_contact_phone')}</Label>
             <Input value={platformSettings.contact_phone || ''} onChange={(e) => setPlatformSettings({ ...platformSettings, contact_phone: e.target.value })} />
           </div>
           <div className="space-y-2">
-            <Label>Contact Email</Label>
+            <Label>{t('admin_contact_email')}</Label>
             <Input value={platformSettings.contact_email || ''} onChange={(e) => setPlatformSettings({ ...platformSettings, contact_email: e.target.value })} />
           </div>
           <div className="space-y-2">
-            <Label>Support Hours</Label>
+            <Label>{t('admin_support_hours')}</Label>
             <Input value={platformSettings.support_hours || ''} onChange={(e) => setPlatformSettings({ ...platformSettings, support_hours: e.target.value })} />
           </div>
           <div className="space-y-2">
-            <Label>Terms Version</Label>
+            <Label>{t('admin_terms_version')}</Label>
             <Input value={platformSettings.terms_version || ''} onChange={(e) => setPlatformSettings({ ...platformSettings, terms_version: e.target.value })} placeholder="e.g. 1.1" />
-            <p className="text-xs text-muted-foreground">Changing this will require all users to re-accept the Terms of Service.</p>
+            <p className="text-xs text-muted-foreground">{t('admin_terms_warning')}</p>
           </div>
           <Button onClick={handleSavePlatformSettings} disabled={savingSettings} size="sm">
             {savingSettings ? 'Saving...' : 'Save Settings'}
@@ -617,31 +624,31 @@ const SettingsTab = () => {
       </Card>
       <Card>
         <CardHeader>
-          <CardTitle>Admin Account</CardTitle>
+          <CardTitle>{t('admin_account')}</CardTitle>
           <CardDescription>Current email: {user?.email}</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="space-y-2">
-            <Label>Change Email</Label>
+            <Label>{t('admin_change_email')}</Label>
             <Input value={newEmail} onChange={(e) => setNewEmail(e.target.value)} placeholder="New email address" type="email" />
-            <Button onClick={handleUpdateEmail} disabled={updating || !newEmail} size="sm">Update Email</Button>
+            <Button onClick={handleUpdateEmail} disabled={updating || !newEmail} size="sm">{t('admin_update_email')}</Button>
           </div>
         </CardContent>
       </Card>
       <Card>
         <CardHeader>
-          <CardTitle>Change Password</CardTitle>
+          <CardTitle>{t('admin_change_password')}</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="space-y-2">
-            <Label>New Password</Label>
+            <Label>{t('admin_new_password')}</Label>
             <Input value={newPassword} onChange={(e) => setNewPassword(e.target.value)} type="password" placeholder="••••••••" />
           </div>
           <div className="space-y-2">
-            <Label>Confirm Password</Label>
+            <Label>{t('admin_confirm_password')}</Label>
             <Input value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} type="password" placeholder="••••••••" />
           </div>
-          <Button onClick={handleUpdatePassword} disabled={updating || !newPassword} size="sm">Update Password</Button>
+          <Button onClick={handleUpdatePassword} disabled={updating || !newPassword} size="sm">{t('admin_update_password')}</Button>
         </CardContent>
       </Card>
     </div>
@@ -650,6 +657,7 @@ const SettingsTab = () => {
 
 // ─── Main Admin Page ───
 const Admin = () => {
+  const { t } = useLanguage();
   return (
     <div className="min-h-screen bg-background pb-20 md:pb-0">
       <Seo title={"Admin Dashboard | Skill Serve"} description={"Internal Skill Serve admin dashboard for managing providers, bookings, disputes and platform settings."} noindex />
@@ -660,23 +668,23 @@ const Admin = () => {
             <Shield className="h-6 w-6 text-primary" />
           </div>
           <div>
-            <h1 className="text-3xl font-bold">Admin Panel</h1>
-            <p className="text-muted-foreground">Manage your platform</p>
+            <h1 className="text-3xl font-bold">{t('admin_panel')}</h1>
+            <p className="text-muted-foreground">{t('admin_manage')}</p>
           </div>
         </div>
 
         <Tabs defaultValue="dashboard" className="space-y-6">
           <div className="overflow-x-auto -mx-4 px-4 md:mx-0 md:px-0">
             <TabsList className="inline-flex md:flex md:flex-wrap h-auto gap-1 w-max md:w-full">
-              <TabsTrigger value="dashboard" className="gap-1 whitespace-nowrap"><LayoutDashboard className="h-4 w-4" /> Dashboard</TabsTrigger>
-              <TabsTrigger value="analytics" className="gap-1 whitespace-nowrap"><TrendingUp className="h-4 w-4" /> Analytics</TabsTrigger>
-              <TabsTrigger value="users" className="gap-1 whitespace-nowrap"><Users className="h-4 w-4" /> Users</TabsTrigger>
-              <TabsTrigger value="providers" className="gap-1 whitespace-nowrap"><Briefcase className="h-4 w-4" /> Providers</TabsTrigger>
-              <TabsTrigger value="verification" className="gap-1 whitespace-nowrap"><ShieldCheck className="h-4 w-4" /> Verification</TabsTrigger>
-              <TabsTrigger value="disputes" className="gap-1 whitespace-nowrap"><Gavel className="h-4 w-4" /> Disputes</TabsTrigger>
-              <TabsTrigger value="bookings" className="gap-1 whitespace-nowrap"><CalendarDays className="h-4 w-4" /> Bookings</TabsTrigger>
-              <TabsTrigger value="content" className="gap-1 whitespace-nowrap"><Star className="h-4 w-4" /> Content</TabsTrigger>
-              <TabsTrigger value="settings" className="gap-1 whitespace-nowrap"><Settings className="h-4 w-4" /> Settings</TabsTrigger>
+              <TabsTrigger value="dashboard" className="gap-1 whitespace-nowrap"><LayoutDashboard className="h-4 w-4" /> {t('admin_dashboard')}</TabsTrigger>
+              <TabsTrigger value="analytics" className="gap-1 whitespace-nowrap"><TrendingUp className="h-4 w-4" /> {t('admin_analytics')}</TabsTrigger>
+              <TabsTrigger value="users" className="gap-1 whitespace-nowrap"><Users className="h-4 w-4" /> {t('admin_users')}</TabsTrigger>
+              <TabsTrigger value="providers" className="gap-1 whitespace-nowrap"><Briefcase className="h-4 w-4" /> {t('admin_providers')}</TabsTrigger>
+              <TabsTrigger value="verification" className="gap-1 whitespace-nowrap"><ShieldCheck className="h-4 w-4" /> {t('admin_verification')}</TabsTrigger>
+              <TabsTrigger value="disputes" className="gap-1 whitespace-nowrap"><Gavel className="h-4 w-4" /> {t('admin_disputes')}</TabsTrigger>
+              <TabsTrigger value="bookings" className="gap-1 whitespace-nowrap"><CalendarDays className="h-4 w-4" /> {t('admin_bookings')}</TabsTrigger>
+              <TabsTrigger value="content" className="gap-1 whitespace-nowrap"><Star className="h-4 w-4" /> {t('admin_tab_content')}</TabsTrigger>
+              <TabsTrigger value="settings" className="gap-1 whitespace-nowrap"><Settings className="h-4 w-4" /> {t('admin_tab_settings')}</TabsTrigger>
             </TabsList>
           </div>
 

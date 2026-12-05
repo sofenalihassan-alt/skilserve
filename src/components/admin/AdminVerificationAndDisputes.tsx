@@ -11,6 +11,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { ShieldCheck, Eye, CheckCircle, XCircle } from "lucide-react";
 import { format } from "date-fns";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 interface VerificationDoc {
   id: string;
@@ -26,6 +27,7 @@ interface VerificationDoc {
 }
 
 export const AdminVerificationTab = () => {
+  const { t } = useLanguage();
   const { toast } = useToast();
   const [docs, setDocs] = useState<VerificationDoc[]>([]);
   const [loading, setLoading] = useState(true);
@@ -121,25 +123,25 @@ export const AdminVerificationTab = () => {
       <div className="flex items-center justify-between flex-wrap gap-2">
         <div className="flex items-center gap-2">
           <ShieldCheck className="h-5 w-5 text-primary" />
-          <h2 className="text-xl font-semibold">Provider Verification</h2>
+          <h2 className="text-xl font-semibold">{t('verify_title')}</h2>
         </div>
         <Select value={filter} onValueChange={setFilter}>
           <SelectTrigger className="w-[180px]">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="pending">Pending Review</SelectItem>
-            <SelectItem value="verified">Verified</SelectItem>
-            <SelectItem value="rejected">Rejected</SelectItem>
-            <SelectItem value="all">All</SelectItem>
+            <SelectItem value="pending">{t('verify_pending')}</SelectItem>
+            <SelectItem value="verified">{t('verify_verified')}</SelectItem>
+            <SelectItem value="rejected">{t('verify_rejected')}</SelectItem>
+            <SelectItem value="all">{t('verify_all')}</SelectItem>
           </SelectContent>
         </Select>
       </div>
 
       {loading ? (
-        <p className="text-muted-foreground">Loading…</p>
+        <p className="text-muted-foreground">{t('verify_loading')}</p>
       ) : docs.length === 0 ? (
-        <Card><CardContent className="py-10 text-center text-muted-foreground">No documents.</CardContent></Card>
+        <Card><CardContent className="py-10 text-center text-muted-foreground">{t('verify_no_docs')}</CardContent></Card>
       ) : (
         <div className="grid gap-3">
           {docs.map((doc) => (
@@ -171,7 +173,7 @@ export const AdminVerificationTab = () => {
       <Dialog open={!!selectedDoc} onOpenChange={(o) => !o && setSelectedDoc(null)}>
         <DialogContent className="max-w-2xl">
           <DialogHeader>
-            <DialogTitle>Review Document</DialogTitle>
+            <DialogTitle>{t('verify_review_doc')}</DialogTitle>
           </DialogHeader>
           {selectedDoc && (
             <div className="space-y-4">
@@ -185,10 +187,10 @@ export const AdminVerificationTab = () => {
                   <img src={signedUrl} alt={`Verification document: ${selectedDoc.doc_type.replace(/_/g, " ")}`} className="w-full max-h-[500px] object-contain rounded-lg border border-border" />
                 )
               ) : (
-                <p>Loading…</p>
+                <p>{t('verify_loading')}</p>
               )}
               <div className="space-y-2">
-                <Label>Admin notes (shown to provider on rejection)</Label>
+                <Label>{t('verify_notes')}</Label>
                 <Textarea value={adminNotes} onChange={(e) => setAdminNotes(e.target.value)} rows={2} />
               </div>
               <DialogFooter>
@@ -223,6 +225,7 @@ interface Dispute {
 }
 
 export const AdminDisputesTab = () => {
+  const { t } = useLanguage();
   const { toast } = useToast();
   const [disputes, setDisputes] = useState<Dispute[]>([]);
   const [loading, setLoading] = useState(true);
@@ -292,25 +295,25 @@ export const AdminDisputesTab = () => {
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between flex-wrap gap-2">
-        <h2 className="text-xl font-semibold">Disputes</h2>
+        <h2 className="text-xl font-semibold">{t('disputes_title')}</h2>
         <Select value={filter} onValueChange={setFilter}>
           <SelectTrigger className="w-[180px]">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="pending">Pending</SelectItem>
-            <SelectItem value="investigating">Investigating</SelectItem>
-            <SelectItem value="resolved">Resolved</SelectItem>
-            <SelectItem value="rejected">Rejected</SelectItem>
-            <SelectItem value="all">All</SelectItem>
+            <SelectItem value="pending">{t('disputes_pending')}</SelectItem>
+            <SelectItem value="investigating">{t('disputes_investigating')}</SelectItem>
+            <SelectItem value="resolved">{t('disputes_resolved')}</SelectItem>
+            <SelectItem value="rejected">{t('verify_rejected')}</SelectItem>
+            <SelectItem value="all">{t('verify_all')}</SelectItem>
           </SelectContent>
         </Select>
       </div>
 
       {loading ? (
-        <p className="text-muted-foreground">Loading…</p>
+        <p className="text-muted-foreground">{t('verify_loading')}</p>
       ) : disputes.length === 0 ? (
-        <Card><CardContent className="py-10 text-center text-muted-foreground">No disputes.</CardContent></Card>
+        <Card><CardContent className="py-10 text-center text-muted-foreground">{t('disputes_none')}</CardContent></Card>
       ) : (
         <div className="grid gap-3">
           {disputes.map((d) => (
@@ -340,21 +343,21 @@ export const AdminDisputesTab = () => {
       <Dialog open={!!selected} onOpenChange={(o) => !o && setSelected(null)}>
         <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
           <DialogHeader>
-            <DialogTitle>Dispute Details</DialogTitle>
+            <DialogTitle>{t('disputes_details')}</DialogTitle>
           </DialogHeader>
           {selected && (
             <div className="space-y-4">
               <div>
-                <p className="text-sm text-muted-foreground">Reason</p>
+                <p className="text-sm text-muted-foreground">{t('disputes_reason')}</p>
                 <p className="font-medium">{selected.reason}</p>
               </div>
               <div>
-                <p className="text-sm text-muted-foreground">Description</p>
+                <p className="text-sm text-muted-foreground">{t('disputes_description')}</p>
                 <p className="text-sm whitespace-pre-wrap">{selected.description}</p>
               </div>
               {evidenceUrls.length > 0 && (
                 <div>
-                  <p className="text-sm text-muted-foreground mb-2">Evidence</p>
+                  <p className="text-sm text-muted-foreground mb-2">{t('disputes_evidence')}</p>
                   <div className="grid grid-cols-2 gap-2">
                     {evidenceUrls.map((u, i) => (
                       <a key={i} href={u} target="_blank" rel="noreferrer" className="block">
@@ -365,28 +368,28 @@ export const AdminDisputesTab = () => {
                 </div>
               )}
               <div className="space-y-2">
-                <Label>Status</Label>
+                <Label>{t('disputes_status')}</Label>
                 <Select value={newStatus} onValueChange={setNewStatus}>
                   <SelectTrigger><SelectValue /></SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="pending">Pending</SelectItem>
-                    <SelectItem value="investigating">Investigating</SelectItem>
-                    <SelectItem value="resolved">Resolved</SelectItem>
-                    <SelectItem value="rejected">Rejected</SelectItem>
+                    <SelectItem value="pending">{t('disputes_pending')}</SelectItem>
+                    <SelectItem value="investigating">{t('disputes_investigating')}</SelectItem>
+                    <SelectItem value="resolved">{t('disputes_resolved')}</SelectItem>
+                    <SelectItem value="rejected">{t('verify_rejected')}</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
               <div className="space-y-2">
-                <Label>Internal admin notes</Label>
+                <Label>{t('disputes_internal_notes')}</Label>
                 <Textarea value={adminNotes} onChange={(e) => setAdminNotes(e.target.value)} rows={2} />
               </div>
               <div className="space-y-2">
-                <Label>Resolution (visible to parties)</Label>
+                <Label>{t('disputes_resolution')}</Label>
                 <Textarea value={resolution} onChange={(e) => setResolution(e.target.value)} rows={3} />
               </div>
               <DialogFooter>
-                <Button variant="outline" onClick={() => setSelected(null)}>Cancel</Button>
-                <Button onClick={updateDispute}>Save</Button>
+                <Button variant="outline" onClick={() => setSelected(null)}>{t('common_cancel2')}</Button>
+                <Button onClick={updateDispute}>{t('common_save2')}</Button>
               </DialogFooter>
             </div>
           )}

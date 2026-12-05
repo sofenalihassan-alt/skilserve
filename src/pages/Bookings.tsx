@@ -285,7 +285,7 @@ const Bookings = () => {
             <div className="flex items-start gap-2">
               <FileText className="h-4 w-4 text-muted-foreground mt-0.5" strokeWidth={1.5} />
               <div>
-                <p className="text-sm font-medium">Service Description</p>
+                <p className="text-sm font-medium">{t('bookings_description')}</p>
                 <p className="text-sm text-muted-foreground mt-1">{booking.service_description}</p>
               </div>
             </div>
@@ -384,7 +384,7 @@ const Bookings = () => {
         <Header />
         <div className="container mx-auto px-4 py-8">
           <div className="flex items-center justify-center h-64">
-            <div className="animate-pulse text-muted-foreground">Loading...</div>
+            <div className="animate-pulse text-muted-foreground">{t('bookings_loading')}</div>
           </div>
         </div>
       </div>
@@ -409,7 +409,7 @@ const Bookings = () => {
                     </div>
                     <div>
                       <h1 className="text-3xl font-bold">{t('my_bookings')}</h1>
-                      <p className="text-muted-foreground mt-1">Manage your service appointments</p>
+                      <p className="text-muted-foreground mt-1">{t('bookings_manage')}</p>
                     </div>
                   </div>
                 </CardContent>
@@ -470,12 +470,12 @@ const Bookings = () => {
                       <SelectValue placeholder="Filter status" />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="all">All Requests</SelectItem>
-                      <SelectItem value="pending">Pending</SelectItem>
-                      <SelectItem value="confirmed">Confirmed</SelectItem>
-                      <SelectItem value="in_progress">In Progress</SelectItem>
-                      <SelectItem value="completed">Completed</SelectItem>
-                      <SelectItem value="cancelled">Cancelled</SelectItem>
+                      <SelectItem value="all">{t('bookings_all_requests')}</SelectItem>
+                      <SelectItem value="pending">{t('bookings_pending')}</SelectItem>
+                      <SelectItem value="confirmed">{t('bookings_confirmed')}</SelectItem>
+                      <SelectItem value="in_progress">{t('bookings_progress')}</SelectItem>
+                      <SelectItem value="completed">{t('bookings_completed')}</SelectItem>
+                      <SelectItem value="cancelled">{t('bookings_cancelled')}</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>

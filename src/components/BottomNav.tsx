@@ -144,7 +144,7 @@ export const BottomNav = () => {
                 <DrawerItem icon={Briefcase} label={t("become_provider")} onClick={() => go(authRedirect("/provider-registration"))} />
               )}
               {isAdmin && (
-                <DrawerItem icon={Shield} label="Admin" onClick={() => go("/admin")} />
+                <DrawerItem icon={Shield} label={t("admin_label")} onClick={() => go("/admin")} />
               )}
               {user && (
                 <DrawerItem icon={User} label={t('profile')} onClick={() => go("/profile")} />

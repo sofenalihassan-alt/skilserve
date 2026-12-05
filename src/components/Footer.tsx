@@ -21,8 +21,7 @@ export const Footer = () => {
             </Link>
 
             <p className="max-w-md text-sm leading-7 text-muted-foreground">
-              {t("skill_serve")} — Your trusted platform for professional
-              services.
+              {t('footer_tagline')}
             </p>
 
             <div className="space-y-2 pt-1">
@@ -44,16 +43,14 @@ export const Footer = () => {
 
               <div className="flex items-center gap-2 text-sm text-muted-foreground">
                 <MapPin className="h-4 w-4 shrink-0" />
-                <span>Pakistan</span>
+                <span>{t('footer_country')}</span>
               </div>
             </div>
           </div>
 
           {/* Services */}
           <div className="space-y-4">
-            <h4 className="text-sm font-semibold uppercase tracking-wider text-foreground">
-              Services
-            </h4>
+            <h4 className="text-sm font-semibold tracking-normal text-foreground">{t('footer_services')}</h4>
 
             <div className="flex flex-col gap-2.5 text-sm text-muted-foreground">
               <Link
@@ -81,37 +78,35 @@ export const Footer = () => {
 
           {/* Quick Links */}
           <div className="space-y-4">
-            <h4 className="text-sm font-semibold uppercase tracking-wider text-foreground">
-              Quick Links
-            </h4>
+            <h4 className="text-sm font-semibold tracking-normal text-foreground">{t('footer_quick_links')}</h4>
 
             <div className="flex flex-col gap-2.5 text-sm text-muted-foreground">
               <Link
                 to="/"
                 className="transition-colors hover:text-primary"
               >
-                Home
+                {t('footer_home')}
               </Link>
 
               <Link
                 to="/contact"
                 className="transition-colors hover:text-primary"
               >
-                Contact Us
+                {t('footer_contact')}
               </Link>
 
               <Link
                 to="/terms"
                 className="transition-colors hover:text-primary"
               >
-                Terms of Service
+                {t('footer_terms')}
               </Link>
 
               <Link
                 to="/privacy"
                 className="transition-colors hover:text-primary"
               >
-                Privacy Policy
+                {t('footer_privacy')}
               </Link>
             </div>
           </div>
@@ -120,7 +115,7 @@ export const Footer = () => {
         {/* Bottom */}
         <div className="mt-14 flex flex-col gap-4 border-t border-border/60 pt-7 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-center text-xs text-muted-foreground sm:text-left">
-            &copy; {new Date().getFullYear()} Skill Serve. All rights reserved.
+            &copy; {new Date().getFullYear()} Skill Serve. {t('footer_rights')}
           </p>
 
           <p

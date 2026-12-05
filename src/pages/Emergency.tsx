@@ -11,6 +11,7 @@ import { toast } from "@/hooks/use-toast";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
 import Seo from "@/components/Seo";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 interface EmergencyProvider {
   id: string;
@@ -29,6 +30,7 @@ const Emergency = () => {
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
   const { user } = useAuth();
+  const { t } = useLanguage();
 
   useEffect(() => { fetchEmergencyProviders(); }, []);
 
@@ -76,22 +78,21 @@ const Emergency = () => {
         <div className="container mx-auto max-w-6xl">
           <div className="flex items-center justify-center gap-3 mb-8">
             <AlertCircle className="h-8 w-8 text-emergency" />
-            <h1 className="text-3xl md:text-4xl font-bold text-center">24/7 Emergency Services</h1>
+            <h1 className="text-3xl md:text-4xl font-bold text-center">{t('emergency_heading')}</h1>
           </div>
           <Card className="p-6 mb-12 bg-emergency/5 border-emergency/20">
             <p className="text-center text-lg">
-              Need urgent help? Our verified emergency service providers are available round the clock.
-              Only providers who have opted in for 24/7 availability are shown here.
+              {t('emergency_intro')}
             </p>
           </Card>
 
           {loading ? (
-            <div className="text-center py-12"><p className="text-muted-foreground">Loading emergency providers...</p></div>
+            <div className="text-center py-12"><p className="text-muted-foreground">{t('emergency_loading')}</p></div>
           ) : providers.length === 0 ? (
             <Card className="p-12 text-center">
               <AlertCircle className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
-              <h2 className="text-xl font-bold mb-2">No Emergency Providers Available</h2>
-              <p className="text-muted-foreground">No providers have opted for 24/7 emergency availability yet.</p>
+              <h2 className="text-xl font-bold mb-2">{t('emergency_empty')}</h2>
+              <p className="text-muted-foreground">{t('emergency_empty_desc')}</p>
             </Card>
           ) : (
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -117,8 +118,8 @@ const Emergency = () => {
                       <p className="text-sm text-muted-foreground">{provider.specialization}</p>
                     )}
                     <div className="flex items-center gap-4 text-sm">
-                      <span className="flex items-center gap-1"><MapPin className="h-3 w-3" />Nearby</span>
-                      {provider.years_experience && <span>{provider.years_experience} years exp</span>}
+                      <span className="flex items-center gap-1"><MapPin className="h-3 w-3" />{t('emergency_nearby')}</span>
+                      {provider.years_experience && <span>{provider.years_experience} {t('emergency_years')}</span>}
                     </div>
                     <div className="pt-2">
                       <p className="text-sm text-muted-foreground mb-2">PKR {provider.hourly_rate}/hour</p>

@@ -133,7 +133,7 @@ export const Testimonials = () => {
           </h2>
 
           <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-muted-foreground sm:text-base">
-            Trusted by {displayCount}+ satisfied customers across Pakistan
+            {t('testimonials_intro')}
           </p>
         </div>
 
