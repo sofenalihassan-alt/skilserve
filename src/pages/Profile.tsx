@@ -204,18 +204,18 @@ const Profile = () => {
                 <div className="p-2 rounded-lg bg-primary/10"><User className="h-5 w-5 text-primary" /></div>
                 <div>
                   <CardTitle>{t('profile')}</CardTitle>
-                  <CardDescription>Manage your personal information</CardDescription>
+                  <CardDescription>{t('profile_title')}</CardDescription>
                 </div>
               </div>
             </CardHeader>
             <CardContent className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-2">
-                  <Label htmlFor="full_name">Full Name</Label>
+                  <Label htmlFor="full_name">{t('profile_name')}</Label>
                   <Input id="full_name" value={formData.full_name} onChange={(e) => setFormData({ ...formData, full_name: e.target.value })} className="bg-background/50" />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="phone">Phone Number</Label>
+                  <Label htmlFor="phone">{t('profile_phone')}</Label>
                   <div className="relative">
                     <Phone className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                     <Input id="phone" value={formData.phone || ''} onChange={(e) => setFormData({ ...formData, phone: e.target.value })} className="pl-10 bg-background/50" placeholder="+92 300 1234567" />
@@ -228,11 +228,11 @@ const Profile = () => {
               <div className="space-y-4">
                 <div className="flex items-center gap-2">
                   <MapPin className="h-4 w-4 text-primary" />
-                  <h2 className="font-semibold">Address Information</h2>
+                  <h2 className="font-semibold">{t('profile_address')}</h2>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="space-y-2 md:col-span-2">
-                    <Label htmlFor="address">Street Address</Label>
+                    <Label htmlFor="address">{t('profile_street')}</Label>
                     <Input id="address" value={formData.address || ''} onChange={(e) => setFormData({ ...formData, address: e.target.value })} className="bg-background/50" placeholder="123 Main Street" />
                   </div>
                   <CountryStateSelector
@@ -242,11 +242,11 @@ const Profile = () => {
                     onStateChange={(s) => setFormData({ ...formData, state: s })}
                   />
                   <div className="space-y-2">
-                    <Label htmlFor="city">City</Label>
+                    <Label htmlFor="city">{t('profile_city')}</Label>
                     <Input id="city" value={formData.city || ''} onChange={(e) => setFormData({ ...formData, city: e.target.value })} className="bg-background/50" />
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="zip_code">ZIP Code</Label>
+                    <Label htmlFor="zip_code">{t('profile_zip')}</Label>
                     <Input id="zip_code" value={formData.zip_code || ''} onChange={(e) => setFormData({ ...formData, zip_code: e.target.value })} className="bg-background/50" />
                   </div>
                 </div>
@@ -267,34 +267,34 @@ const Profile = () => {
                 <div className="flex items-center gap-3">
                   <div className="p-2 rounded-lg bg-accent/10"><Briefcase className="h-5 w-5 text-accent" /></div>
                   <div>
-                    <CardTitle>Provider Details</CardTitle>
-                    <CardDescription>Your service provider information</CardDescription>
+                    <CardTitle>{t('profile_provider_details')}</CardTitle>
+                    <CardDescription>{t('profile_provider_info')}</CardDescription>
                   </div>
                 </div>
               </CardHeader>
               <CardContent>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                   <div className="p-4 rounded-xl bg-background/50 border border-border/50">
-                    <p className="text-sm text-muted-foreground">Business Name</p>
+                    <p className="text-sm text-muted-foreground">{t('profile_business')}</p>
                     <p className="font-semibold mt-1">{providerData.business_name}</p>
                   </div>
                   <div className="p-4 rounded-xl bg-background/50 border border-border/50">
-                    <p className="text-sm text-muted-foreground">Category</p>
+                    <p className="text-sm text-muted-foreground">{t('profile_category')}</p>
                     <p className="font-semibold mt-1 capitalize">{providerData.category}</p>
                   </div>
                   <div className="p-4 rounded-xl bg-background/50 border border-border/50">
-                    <p className="text-sm text-muted-foreground">Hourly Rate</p>
+                    <p className="text-sm text-muted-foreground">{t('profile_rate')}</p>
                     <p className="font-semibold mt-1">Rs. {providerData.hourly_rate}/hr</p>
                   </div>
                   {providerData.years_experience && (
                     <div className="p-4 rounded-xl bg-background/50 border border-border/50">
-                      <p className="text-sm text-muted-foreground">Experience</p>
+                      <p className="text-sm text-muted-foreground">{t('profile_experience')}</p>
                       <p className="font-semibold mt-1">{providerData.years_experience} years</p>
                     </div>
                   )}
                   {providerData.specialization && (
                     <div className="p-4 rounded-xl bg-background/50 border border-border/50 md:col-span-2">
-                      <p className="text-sm text-muted-foreground">Specialization</p>
+                      <p className="text-sm text-muted-foreground">{t('profile_specialization')}</p>
                       <p className="font-semibold mt-1">{providerData.specialization}</p>
                     </div>
                   )}
@@ -334,8 +334,8 @@ const Profile = () => {
               <div className="flex items-center gap-3">
                 <div className="p-2 rounded-lg bg-red-500/10"><Heart className="h-5 w-5 text-red-500" /></div>
                 <div>
-                  <CardTitle>My Favorites</CardTitle>
-                  <CardDescription>Providers you've saved</CardDescription>
+                  <CardTitle>{t('profile_favorites')}</CardTitle>
+                  <CardDescription>{t('profile_saved')}</CardDescription>
                 </div>
               </div>
             </CardHeader>
@@ -347,7 +347,7 @@ const Profile = () => {
 
           <Card className="border-destructive/30 bg-destructive/5 backdrop-blur-sm">
             <CardHeader>
-              <CardTitle className="text-destructive">Danger Zone</CardTitle>
+              <CardTitle className="text-destructive">{t('profile_danger')}</CardTitle>
               <CardDescription>
                 Permanently delete your account. This cannot be undone.
               </CardDescription>
