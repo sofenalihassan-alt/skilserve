@@ -13,6 +13,7 @@ import { toast } from "@/hooks/use-toast";
 import { loginSchema, signupSchema, getSafeErrorMessage } from "@/lib/validation";
 import { supabase } from "@/integrations/supabase/client";
 import Seo from "@/components/Seo";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 const safeNext = (value: string | null) =>
   value && value.startsWith("/") && !value.startsWith("//") ? value : "/";
@@ -24,7 +25,7 @@ const Auth = () => {
   const [validationMessage, setValidationMessage] = useState("");
   const [validationField, setValidationField] = useState("");
   const navigate = useNavigate();
-  const { signIn, signUp, user } = useAuth();
+  const { t } = useLanguage();
   const nextPath = safeNext(new URLSearchParams(window.location.search).get("next"));
   useEffect(() => {
     const ref = new URLSearchParams(window.location.search).get("ref");
@@ -240,7 +241,7 @@ const Auth = () => {
             </TabsList>
 
             <div className="mb-6">
-              <Label className="mb-2 block">Account Type</Label>
+              <Label className="mb-2 block"{t('auth_account_type')}/Label>
               <div className="grid grid-cols-2 gap-2" role="group" aria-label="Account type">
                 <Button
                   type="button"
@@ -269,24 +270,24 @@ const Auth = () => {
               <form onSubmit={handleLogin} className="space-y-4" noValidate>
                 {validationMessage && <p id="login-validation-error" role="alert" className="rounded-md border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive">{validationMessage}</p>}
                 <div className="space-y-2">
-                  <Label htmlFor="login-email">Email</Label>
+                  <Label htmlFor="login-email"{t('auth_email')}/Label>
                   <Input 
                     id="login-email" 
                     name="email"
                     type="email" 
-                    placeholder="Enter your email"
+                    placeholder={t('auth_enter_email')}
                     required
                     aria-invalid={validationField === "email"}
                     aria-describedby={validationField === "email" ? "login-validation-error" : undefined}
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="login-password">Password</Label>
+                  <Label htmlFor="login-password"{t('auth_password')}/Label>
                   <Input 
                     id="login-password" 
                     name="password"
                     type="password" 
-                    placeholder="Enter your password"
+                    placeholder={t('auth_enter_password')}
                     required
                     aria-invalid={validationField === "password"}
                     aria-describedby={validationField === "password" ? "login-validation-error" : undefined}
@@ -312,7 +313,7 @@ const Auth = () => {
                     <span className="w-full border-t" />
                   </div>
                   <div className="relative flex justify-center text-xs uppercase">
-                    <span className="bg-card px-2 text-muted-foreground">Or continue with</span>
+                    <span className="bg-card px-2 text-muted-foreground"{t('auth_or_continue')}/span>
                   </div>
                 </div>
 
@@ -338,31 +339,31 @@ const Auth = () => {
               <form onSubmit={handleSignup} className="space-y-4" noValidate>
                 {validationMessage && <p id="signup-validation-error" role="alert" className="rounded-md border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive">{validationMessage}</p>}
                 <div className="space-y-2">
-                  <Label htmlFor="signup-name">Full Name</Label>
+                  <Label htmlFor="signup-name"{t('auth_full_name')}/Label>
                   <Input 
                     id="signup-name" 
                     name="fullName"
                     type="text" 
-                    placeholder="Enter your full name"
+                    placeholder={t('auth_enter_name')}
                     required
                     aria-invalid={validationField === "fullName"}
                     aria-describedby={validationField === "fullName" ? "signup-validation-error" : undefined}
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="signup-email">Email</Label>
+                  <Label htmlFor="signup-email"{t('auth_email')}/Label>
                   <Input 
                     id="signup-email" 
                     name="email"
                     type="email" 
-                    placeholder="Enter your email"
+                    placeholder={t('auth_enter_email')}
                     required
                     aria-invalid={validationField === "email"}
                     aria-describedby={validationField === "email" ? "signup-validation-error" : undefined}
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="signup-phone">Phone (Optional)</Label>
+                  <Label htmlFor="signup-phone"{t('auth_phone_optional')}/Label>
                   <Input 
                     id="signup-phone" 
                     name="phone"
@@ -373,12 +374,12 @@ const Auth = () => {
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="signup-password">Password</Label>
+                  <Label htmlFor="signup-password"{t('auth_password')}/Label>
                   <Input 
                     id="signup-password" 
                     name="password"
                     type="password" 
-                    placeholder="Create a password"
+                    placeholder={t('auth_create_password')}
                     required
                     aria-invalid={validationField === "password"}
                     aria-describedby={validationField === "password" ? "signup-validation-error" : undefined}
