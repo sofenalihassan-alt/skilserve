@@ -69,7 +69,7 @@ export const ServiceCategories = () => {
               <Link
                 key={category.key}
                 to={`/providers?category=${category.key}`}
-                className="group flex min-h-[190px] min-w-0 flex-col rounded-2xl border border-border/60 bg-card/75 p-4 text-start shadow-sm backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-primary/35 hover:bg-card hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:min-h-[205px] sm:p-5"
+                className="group flex min-h-[220px] min-w-0 flex-col rounded-2xl border border-border/60 bg-card/75 p-4 text-start shadow-sm backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-primary/35 hover:bg-card hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:min-h-[210px] sm:p-5"
               >
                 <div className="mb-4 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-primary/10 bg-primary/10 text-primary transition-transform duration-300 group-hover:scale-105 sm:h-12 sm:w-12">
                   <Icon className="h-5 w-5 sm:h-6 sm:w-6" aria-hidden="true" />
