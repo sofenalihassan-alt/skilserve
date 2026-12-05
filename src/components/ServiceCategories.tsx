@@ -1,62 +1,31 @@
 import { useEffect, useState } from "react";
 import {
-  Wrench,
-  Zap,
-  Droplet,
-  Paintbrush,
-  Hammer,
-  Shield,
-  Sparkles,
-  Flame,
-  Home,
-  Bug,
-  Settings,
-  Truck,
-  Camera,
-  Grid3X3,
-  ArrowRight,
+  Wrench, Zap, Droplet, Paintbrush, Hammer, Shield, Sparkles, Flame,
+  Home, Bug, Settings, Truck, Camera, Grid3X3, ArrowRight,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Link } from "react-router-dom";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 const categoryConfig = [
-  { key: "electrical", icon: Zap, name: "Electrician", fallback: 68 },
-  { key: "plumbing", icon: Droplet, name: "Plumber", fallback: 55 },
-  { key: "painting", icon: Paintbrush, name: "Painter", fallback: 42 },
-  { key: "carpentry", icon: Hammer, name: "Carpenter", fallback: 37 },
-  { key: "cleaning", icon: Sparkles, name: "Cleaner", fallback: 63 },
-  { key: "hvac", icon: Flame, name: "HVAC", fallback: 48 },
-  { key: "landscaping", icon: Shield, name: "Landscaping", fallback: 31 },
-  { key: "handyman", icon: Wrench, name: "Handyman", fallback: 45 },
-  { key: "roofing", icon: Home, name: "Roofing", fallback: 29 },
-  { key: "pest_control", icon: Bug, name: "Pest Control", fallback: 34 },
-  {
-    key: "appliance_repair",
-    icon: Settings,
-    name: "Appliance Repair",
-    fallback: 41,
-  },
-  {
-    key: "moving",
-    icon: Truck,
-    name: "Movers & Packers",
-    fallback: 38,
-  },
-  {
-    key: "security",
-    icon: Camera,
-    name: "Security & CCTV",
-    fallback: 26,
-  },
-  {
-    key: "tiling",
-    icon: Grid3X3,
-    name: "Tiling & Flooring",
-    fallback: 33,
-  },
+  { key: "electrical", icon: Zap, label: "electrician", fallback: 68 },
+  { key: "plumbing", icon: Droplet, label: "plumber", fallback: 55 },
+  { key: "painting", icon: Paintbrush, label: "painter", fallback: 42 },
+  { key: "carpentry", icon: Hammer, label: "carpenter", fallback: 37 },
+  { key: "cleaning", icon: Sparkles, label: "cleaner", fallback: 63 },
+  { key: "hvac", icon: Flame, label: "hvac", fallback: 48 },
+  { key: "landscaping", icon: Shield, label: "landscaping", fallback: 31 },
+  { key: "handyman", icon: Wrench, label: "handyman", fallback: 45 },
+  { key: "roofing", icon: Home, label: "roofing", fallback: 29 },
+  { key: "pest_control", icon: Bug, label: "pest_control", fallback: 34 },
+  { key: "appliance_repair", icon: Settings, label: "appliance_repair", fallback: 41 },
+  { key: "moving", icon: Truck, label: "moving", fallback: 38 },
+  { key: "security", icon: Camera, label: "security", fallback: 26 },
+  { key: "tiling", icon: Grid3X3, label: "tiling", fallback: 33 },
 ];
 
 export const ServiceCategories = () => {
+  const { t, language } = useLanguage();
   const [counts, setCounts] = useState<Record<string, number>>({});
 
   useEffect(() => {
@@ -68,68 +37,52 @@ export const ServiceCategories = () => {
 
       if (!error && data) {
         const grouped: Record<string, number> = {};
-
         data.forEach((provider) => {
-          if (provider.category) {
-            grouped[provider.category] =
-              (grouped[provider.category] || 0) + 1;
-          }
+          if (provider.category) grouped[provider.category] = (grouped[provider.category] || 0) + 1;
         });
-
         setCounts(grouped);
       }
     };
-
     fetchCounts();
   }, []);
 
   return (
-    <section className="relative overflow-hidden bg-muted/25 px-4 py-20 sm:py-28">
+    <section dir={language === "ur" ? "rtl" : "ltr"} className="relative overflow-hidden bg-muted/25 px-4 py-20 sm:py-24">
       <div className="container mx-auto max-w-7xl">
-        <div className="mb-12 flex flex-col gap-4 sm:mb-14 sm:flex-row sm:items-end sm:justify-between">
-          <p className="mb-3 text-xs font-bold uppercase tracking-[0.22em] text-primary">
-            Find the right professional
-          </p>
-
-          <h2 className="text-4xl font-extrabold tracking-[-0.045em] text-foreground sm:text-5xl">
-            Popular Services
-          </h2>
-
-          <p className="mt-3 max-w-xl text-sm leading-7 text-muted-foreground sm:text-base">
-            Browse trusted professionals by service category and find the help
-            you need near you.
+        <div className="mb-10 grid gap-3 sm:mb-12 md:grid-cols-2 md:items-end">
+          <div className="min-w-0">
+            <p className="mb-2 text-sm font-semibold text-primary">{t("category_eyebrow")}</p>
+            <h2 className="text-3xl font-extrabold tracking-normal text-foreground sm:text-4xl">
+              {t("popular_services")}
+            </h2>
+          </div>
+          <p className="max-w-xl text-sm leading-8 text-muted-foreground md:justify-self-end md:text-start">
+            {t("categories_description")}
           </p>
         </div>
 
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 lg:gap-5">
+        <div className="grid grid-cols-2 items-stretch gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 lg:gap-5">
           {categoryConfig.map((category) => {
             const Icon = category.icon;
-            const providerCount =
-              counts[category.key] || category.fallback;
-
+            const providerCount = counts[category.key] ?? category.fallback;
             return (
               <Link
                 key={category.key}
                 to={`/providers?category=${category.key}`}
-                className="group relative block min-h-40 cursor-pointer overflow-hidden rounded-[1.6rem] border border-border/60 bg-card/75 p-5 shadow-[0_8px_30px_-22px_hsl(var(--foreground)/0.24)] backdrop-blur-xl transition-all duration-500 hover:-translate-y-1.5 hover:border-primary/35 hover:bg-card hover:shadow-[0_22px_55px_-25px_hsl(var(--primary)/0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:min-h-44 sm:p-6"
+                className="group flex min-h-[190px] min-w-0 flex-col rounded-2xl border border-border/60 bg-card/75 p-4 text-start shadow-sm backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-primary/35 hover:bg-card hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:min-h-[205px] sm:p-5"
               >
-                <div className="relative flex h-full flex-col items-start text-start">
-                  <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-2xl border border-primary/10 bg-gradient-to-br from-primary/15 to-accent/10 text-primary shadow-inner transition-all duration-500 group-hover:rotate-[-6deg] group-hover:scale-110 group-hover:from-primary group-hover:to-accent group-hover:text-primary-foreground sm:h-14 sm:w-14">
-                    <Icon className="h-6 w-6 sm:h-7 sm:w-7" />
-                  </div>
-
-                  <h3 className="line-clamp-1 text-base font-bold tracking-tight text-card-foreground sm:text-lg">
-                    {category.name}
-                  </h3>
-
-                  <p className="mt-2 text-xs font-medium text-muted-foreground sm:text-sm">
-                    {providerCount.toLocaleString()}+ providers
-                  </p>
-
-                  <div className="mt-auto flex items-center gap-1 pt-5 text-xs font-bold text-primary transition-all duration-300 group-hover:translate-x-1">
-                    <span>View providers</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </div>
+                <div className="mb-4 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-primary/10 bg-primary/10 text-primary transition-transform duration-300 group-hover:scale-105 sm:h-12 sm:w-12">
+                  <Icon className="h-5 w-5 sm:h-6 sm:w-6" aria-hidden="true" />
+                </div>
+                <h3 className="min-h-[3.5rem] w-full break-words text-base font-bold leading-8 text-card-foreground sm:text-lg">
+                  {t(category.label)}
+                </h3>
+                <p className="mt-1 text-xs font-medium text-muted-foreground sm:text-sm">
+                  {providerCount.toLocaleString(language === "ur" ? "ur-PK" : "en-US")}+ {t("providers_count")}
+                </p>
+                <div className="mt-auto flex items-center gap-2 pt-3 text-xs font-bold text-primary sm:text-sm">
+                  <span>{t("view_providers")}</span>
+                  <ArrowRight className="h-4 w-4 shrink-0 rtl:rotate-180" aria-hidden="true" />
                 </div>
               </Link>
             );
@@ -139,10 +92,10 @@ export const ServiceCategories = () => {
         <div className="mt-8 text-center">
           <Link
             to="/providers"
-            className="inline-flex items-center gap-2 rounded-full border border-border/70 bg-card/70 px-5 py-3 text-sm font-semibold text-foreground shadow-sm backdrop-blur-xl transition-all hover:-translate-y-0.5 hover:border-primary/30 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-border/70 bg-card/70 px-6 py-3 text-sm font-semibold text-foreground shadow-sm backdrop-blur-xl transition-all hover:-translate-y-0.5 hover:border-primary/30 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
           >
-            View all service providers
-            <ArrowRight className="h-4 w-4" />
+            {t("view_all_providers")}
+            <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
           </Link>
         </div>
       </div>
