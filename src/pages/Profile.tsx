@@ -255,7 +255,7 @@ const Profile = () => {
               <div className="flex justify-end pt-4">
                 <Button onClick={handleSave} disabled={saving} className="gap-2">
                   <Save className="h-4 w-4" />
-                  {saving ? 'Saving...' : 'Save Changes'}
+                  {saving ? t('profile_saving') : t('profile_save')}
                 </Button>
               </div>
             </CardContent>
