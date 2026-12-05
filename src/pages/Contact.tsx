@@ -13,6 +13,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { toast } from "@/hooks/use-toast";
 import { z } from "zod";
 import Seo from "@/components/Seo";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 const contactSchema = z.object({
   name: z.string().trim().min(1, "Name is required").max(100),
@@ -32,6 +33,7 @@ const faqs = [
 ];
 
 const Contact = () => {
+  const { t } = useLanguage();
   const { user } = useAuth();
   const [settings, setSettings] = useState<Record<string, string>>({});
   const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
@@ -90,15 +92,15 @@ const Contact = () => {
       <Seo title={"Contact Us | Skill Serve"} description={"Get in touch with the Skill Serve team for support, partnership enquiries or feedback about our local services marketplace."} />
       <Header />
       <div className="container mx-auto px-4 py-10 max-w-4xl">
-        <h1 className="text-3xl font-bold mb-2">Contact Us</h1>
-        <p className="text-muted-foreground mb-8">Have a question, concern, or need help? Reach out to us.</p>
+        <h1 className="text-3xl font-bold mb-2">{t('contact_title')}</h1>
+        <p className="text-muted-foreground mb-8">{t('contact_intro')}</p>
 
         <div className="grid md:grid-cols-3 gap-6 mb-10">
           <Card>
             <CardContent className="p-5 flex items-start gap-3">
               <Phone className="h-5 w-5 text-primary mt-0.5" />
               <div>
-                <p className="font-medium text-sm">Phone</p>
+                <p className="font-medium text-sm">{t('contact_phone')}</p>
                 <a href={`tel:${phone}`} className="text-sm text-muted-foreground hover:text-primary">{phone}</a>
               </div>
             </CardContent>
@@ -107,7 +109,7 @@ const Contact = () => {
             <CardContent className="p-5 flex items-start gap-3">
               <Mail className="h-5 w-5 text-primary mt-0.5" />
               <div>
-                <p className="font-medium text-sm">Email</p>
+                <p className="font-medium text-sm">{t('contact_email')}</p>
                 <a href={`mailto:${email}`} className="text-sm text-muted-foreground hover:text-primary">{email}</a>
               </div>
             </CardContent>
@@ -116,7 +118,7 @@ const Contact = () => {
             <CardContent className="p-5 flex items-start gap-3">
               <Clock className="h-5 w-5 text-primary mt-0.5" />
               <div>
-                <p className="font-medium text-sm">Support Hours</p>
+                <p className="font-medium text-sm">{t('contact_hours')}</p>
                 <p className="text-sm text-muted-foreground">{hours}</p>
               </div>
             </CardContent>
@@ -132,22 +134,22 @@ const Contact = () => {
             <CardContent>
               <form onSubmit={handleSubmit} noValidate className="space-y-4">
               <div className="space-y-1">
-                <Label htmlFor="contact-name">Name</Label>
+                <Label htmlFor="contact-name">{t('contact_name')}</Label>
                 <Input id="contact-name" name="name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Your name" type="text" aria-invalid={!!errors.name} aria-describedby={errors.name ? "contact-name-error" : undefined} required />
                 {errors.name && <p id="contact-name-error" role="alert" className="text-xs text-destructive mt-1">{errors.name}</p>}
               </div>
               <div className="space-y-1">
-                <Label htmlFor="contact-email">Email</Label>
+                <Label htmlFor="contact-email">{t('contact_email')}</Label>
                 <Input id="contact-email" name="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} placeholder="your@email.com" type="email" aria-invalid={!!errors.email} aria-describedby={errors.email ? "contact-email-error" : undefined} required />
                 {errors.email && <p id="contact-email-error" role="alert" className="text-xs text-destructive mt-1">{errors.email}</p>}
               </div>
               <div className="space-y-1">
-                <Label htmlFor="contact-subject">Subject</Label>
+                <Label htmlFor="contact-subject">{t('contact_subject')}</Label>
                 <Input id="contact-subject" name="subject" value={form.subject} onChange={(e) => setForm({ ...form, subject: e.target.value })} placeholder="What's this about?" type="text" aria-invalid={!!errors.subject} aria-describedby={errors.subject ? "contact-subject-error" : undefined} required />
                 {errors.subject && <p id="contact-subject-error" role="alert" className="text-xs text-destructive mt-1">{errors.subject}</p>}
               </div>
               <div className="space-y-1">
-                <Label htmlFor="contact-message">Message</Label>
+                <Label htmlFor="contact-message">{t('contact_message')}</Label>
                 <Textarea id="contact-message" name="message" value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} placeholder="Describe your issue or question..." rows={5} aria-invalid={!!errors.message} aria-describedby={errors.message ? "contact-message-error" : undefined} required />
                 {errors.message && <p id="contact-message-error" role="alert" className="text-xs text-destructive mt-1">{errors.message}</p>}
               </div>
@@ -168,7 +170,7 @@ const Contact = () => {
 
           {/* FAQ */}
           <div>
-            <h2 className="text-xl font-semibold mb-4">Frequently Asked Questions</h2>
+            <h2 className="text-xl font-semibold mb-4">{t('contact_faq')}</h2>
             <Accordion type="single" collapsible className="w-full">
               {faqs.map((faq, i) => (
                 <AccordionItem key={i} value={`faq-${i}`}>
