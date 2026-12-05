@@ -82,8 +82,7 @@ const Emergency = () => {
           </div>
           <Card className="p-6 mb-12 bg-emergency/5 border-emergency/20">
             <p className="text-center text-lg">
-              Need urgent help? Our verified emergency service providers are available round the clock.
-              Only providers who have opted in for 24/7 availability are shown here.
+              {t('emergency_intro')}
             </p>
           </Card>
 
