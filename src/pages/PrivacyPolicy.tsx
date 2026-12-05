@@ -3,8 +3,10 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { supabase } from "@/integrations/supabase/client";
 import Seo from "@/components/Seo";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 const PrivacyPolicy = () => {
+  const { t } = useLanguage();
   const [version, setVersion] = useState("1.0");
 
   useEffect(() => {
@@ -17,7 +19,7 @@ const PrivacyPolicy = () => {
       <Seo title={"Privacy Policy | Skill Serve"} description={"Learn how Skill Serve collects, uses and protects your personal data when you book or provide local services on our platform."} />
       <Header />
       <div className="container mx-auto px-4 py-10 max-w-3xl prose prose-sm dark:prose-invert">
-        <h1>Privacy Policy</h1>
+        <h1>{t('legal_privacy')}</h1>
         <p className="text-muted-foreground text-sm">Version {version} — Last updated: April 2026</p>
 
         <h2>1. Information We Collect</h2>
