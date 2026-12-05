@@ -247,8 +247,6 @@ const translations: Record<string, Record<Language, string>> = {
   'view_all_providers': { en: 'View all service providers', ur: 'تمام ماہرینِ خدمات دیکھیں' },
   'why_skill_serve': { en: 'Why Skill Serve', ur: 'سکل سرو کی خصوصیات' },
   'why_skill_serve_desc': { en: 'Find trusted professionals with confidence through a platform built around verification, privacy, and fast connections.', ur: 'ایسے قابلِ اعتماد پلیٹ فارم کے ذریعے ماہرین منتخب کریں جہاں شناخت کی جانچ، ذاتی معلومات کا تحفظ اور فوری رابطے کو ترجیح دی جاتی ہے۔' },
-  'emergency_desc': { en: 'Need urgent help? Our verified emergency service providers are available round the clock. Quick response time guaranteed.', ur: 'کیا آپ کو فوری مدد درکار ہے؟ ہنگامی خدمات کے جانچے پرکھے ماہرین دن رات دستیاب ہیں اور جلد جواب دینے کی کوشش کرتے ہیں۔' },
-  'available_24_7': { en: 'Available 24/7', ur: 'دن رات دستیاب' },
 
 
   'faq_label': { en: 'FAQ', ur: 'عام سوالات' },
