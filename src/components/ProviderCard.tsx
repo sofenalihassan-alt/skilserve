@@ -9,6 +9,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
 import { BookingDialog } from "@/components/BookingDialog";
 import { FavoriteButton } from "@/components/FavoriteButton";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 interface ProviderCardProps {
   provider: {
@@ -36,6 +37,7 @@ export const ProviderCard = ({ provider, avgRating = 0, reviewCount = 0 }: Provi
   const navigate = useNavigate();
   const reducedMotion = useReducedMotion();
   const { user } = useAuth();
+  const { t } = useLanguage();
   const [bookingOpen, setBookingOpen] = useState(false);
 
 
@@ -62,7 +64,7 @@ export const ProviderCard = ({ provider, avgRating = 0, reviewCount = 0 }: Provi
         <div className="space-y-4 p-4">
           <Link to={provider.id ? `/provider/${provider.id}` : "/providers"} className="flex w-full items-start gap-3 pe-10 text-start rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
             <Avatar className="h-14 w-14 ring-2 ring-primary/10 ring-offset-2 ring-offset-card transition-transform duration-300 group-hover:scale-105">
-              <AvatarImage src={provider.avatar_url || undefined} alt={`${provider.business_name || "Service provider"} profile photo`} />
+              <AvatarImage src={provider.avatar_url || undefined} alt={`${provider.business_name || t("provider_service_provider")} profile photo`} />
               <AvatarFallback className="bg-primary/10 font-semibold text-primary">{initials}</AvatarFallback>
             </Avatar>
             <div className="min-w-0 flex-1">
@@ -72,9 +74,9 @@ export const ProviderCard = ({ provider, avgRating = 0, reviewCount = 0 }: Provi
               </p>
               <div className="mt-1 flex items-center gap-1 text-sm">
                 <Star className="h-4 w-4 fill-primary text-primary" strokeWidth={1.5} />
-                <span className="font-medium text-foreground">{avgRating > 0 ? avgRating.toFixed(1) : "New"}</span>
+                <span className="font-medium text-foreground">{avgRating > 0 ? avgRating.toFixed(1) : t("provider_new")}</span>
                 {reviewCount > 0 && <span className="text-muted-foreground">({reviewCount})</span>}
-                {provider.years_experience ? <span className="text-muted-foreground">· {provider.years_experience} yrs</span> : null}
+                {provider.years_experience ? <span className="text-muted-foreground">· {provider.years_experience} {t("provider_years_short")}</span> : null}
               </div>
             </div>
           </Link>
@@ -100,7 +102,7 @@ export const ProviderCard = ({ provider, avgRating = 0, reviewCount = 0 }: Provi
               <span className="text-sm text-muted-foreground">/hr</span>
             </div>
             <Button className="h-11 px-6" onClick={handleBook}>
-              <CalendarPlus className="me-1.5 h-4 w-4" strokeWidth={1.75} /> Book
+              <CalendarPlus className="me-1.5 h-4 w-4" strokeWidth={1.75} /> {t("provider_book")}
             </Button>
           </div>
         </div>
