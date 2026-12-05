@@ -25,6 +25,7 @@ const Auth = () => {
   const [validationMessage, setValidationMessage] = useState("");
   const [validationField, setValidationField] = useState("");
   const navigate = useNavigate();
+  const { signIn, signUp, user } = useAuth();
   const { t } = useLanguage();
   const nextPath = safeNext(new URLSearchParams(window.location.search).get("next"));
   useEffect(() => {
