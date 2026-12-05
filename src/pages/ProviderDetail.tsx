@@ -246,9 +246,9 @@ const ProviderDetail = () => {
 
         {/* Availability */}
         <Card>
-          <CardHeader><CardTitle className="text-lg">Availability</CardTitle></CardHeader>
+          <CardHeader><CardTitle className="text-lg">{t("availability")}</CardTitle></CardHeader>
           <CardContent>
-            <Provider{t("availability")}View providerId={provider.id} />
+            <ProviderAvailabilityView providerId={provider.id} />
           </CardContent>
         </Card>
 
