@@ -148,7 +148,7 @@ const ProviderRegistration = () => {
       <div className="min-h-screen bg-background">
         <Header />
         <div className="container mx-auto px-4 py-16 flex justify-center">
-          <p className="text-muted-foreground">Loading...</p>
+          <p className="text-muted-foreground">{t('registration_loading')}</p>
         </div>
       </div>
     );
@@ -218,7 +218,7 @@ const ProviderRegistration = () => {
             </div>
 
             <div className="p-3 rounded-lg bg-success/10 border border-success/20 text-sm text-muted-foreground">
-              <p>✅ A unique license number will be auto-generated for your provider profile.</p>
+              <p>{t('registration_license')}</p>
             </div>
 
             <div className="flex items-center space-x-3 p-4 rounded-lg border border-primary/20 bg-primary/5">
